@@ -1,0 +1,677 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="GX Store - Your Ultimate Gaming Destination! Shop trending games, exclusive deals, and premium subscriptions.">
+    <title>GX Store - Games X Store</title>
+    <!-- FONTS -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- ========== PAGE LOADER ========== -->
+    <div class="pageLoader" id="pageLoader">
+        <div class="loaderContent">
+            <div class="loaderLogo">GX</div>
+            <div class="loaderBar">
+                <div class="loaderProgress"></div>
+            </div>
+            <p>Loading your gaming experience...</p>
+        </div>
+    </div>
+
+    <!-- ========== PROMO POPUP ========== -->
+    <div class="promoPopup" id="promoPopup">
+        <div class="popupContent">
+            <button class="popupClose" id="popupClose">&times;</button>
+            <div class="popupBadge">LIMITED TIME</div>
+            <h2>🎮 Welcome to GX Store!</h2>
+            <p>Get <span class="highlight">20% OFF</span> your first purchase!</p>
+            <div class="popupCode">
+                <span>WELCOME20</span>
+                <button class="copyBtn" id="copyCode">Copy</button>
+            </div>
+            <p class="popupExpiry">Expires in 24 hours</p>
+        </div>
+    </div>
+
+    <!-- ========== HEADER ========== -->
+    <header class="headerContainer" id="header">
+        <div class="header">
+            <a href="index.html" class="logo">
+                <span class="logoText">GX Store</span>
+                <span class="logoAccent"></span>
+            </a>
+
+            <!-- Hamburger button (mobile) -->
+            <button class="menuToggle" id="menuToggle" aria-label="Toggle navigation">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+
+            <nav class="headerLinks" id="headerLinks">
+                <a href="#home" class="active">Home</a>
+                <a href="pages/shop.html">Shop</a>
+                <a href="pages/deals.html">Deals</a>
+                <a href="pages/categories.html">Categories</a>
+                <a href="pages/blog.html">Blog</a>
+                <a href="pages/about.html">About</a>
+            </nav>
+
+            <div class="headerActions">
+                <!-- Theme Toggle -->
+                <button class="themeToggle" id="themeToggle" aria-label="Toggle theme">
+                    <svg class="sunIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="12" cy="12" r="5"></circle>
+                        <path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"></path>
+                    </svg>
+                    <svg class="moonIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+                    </svg>
+                </button>
+
+                <!-- Wishlist -->
+                <button class="headerBtn wishlistBtn" id="wishlistBtn">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+                    </svg>
+                    <span class="badge" id="wishlistCount">0</span>
+                </button>
+
+                <!-- Cart -->
+                <button class="headerBtn cartBtn" id="cartBtn">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="9" cy="21" r="1"></circle>
+                        <circle cx="20" cy="21" r="1"></circle>
+                        <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+                    </svg>
+                    <span class="badge" id="cartCount">0</span>
+                </button>
+
+                <a href="pages/contact.html" class="btn signInBtn">Contact Us</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- ========== CART SIDEBAR ========== -->
+    <div class="cartSidebar" id="cartSidebar">
+        <div class="cartHeader">
+            <h3>Your Cart</h3>
+            <button class="closeCart" id="closeCart">&times;</button>
+        </div>
+        <div class="cartItems" id="cartItems">
+            <div class="emptyCart">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                    <circle cx="9" cy="21" r="1"></circle>
+                    <circle cx="20" cy="21" r="1"></circle>
+                    <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+                </svg>
+                <p>Your cart is empty</p>
+            </div>
+        </div>
+        <div class="cartFooter">
+            <div class="cartTotal">
+                <span>Total:</span>
+                <span id="cartTotal">$0.00</span>
+            </div>
+            <button class="btn checkoutBtn" id="checkoutBtn">Proceed to Checkout</button>
+            <a href="pages/cart.html" class="btn viewCartBtn">View Full Cart</a>
+        </div>
+    </div>
+
+    <!-- ========== WISHLIST SIDEBAR ========== -->
+    <div class="wishlistSidebar" id="wishlistSidebar">
+        <div class="wishlistHeader">
+            <h3>Your Wishlist</h3>
+            <button class="closeWishlist" id="closeWishlist">&times;</button>
+        </div>
+        <div class="wishlistItems" id="wishlistItems">
+            <div class="emptyWishlist">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                    <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+                </svg>
+                <p>Your wishlist is empty</p>
+            </div>
+        </div>
+        <div class="wishlistFooter">
+            <a href="pages/wishlist.html" class="btn viewWishlistBtn">View Full Wishlist</a>
+        </div>
+    </div>
+
+    <!-- ========== LANDING PAGE ========== -->
+    <main class="landingPageContainer" id="home">
+        <div class="parallaxBg"></div>
+        <div class="landingPage">
+            <!-- LEFT SIDE -->
+            <div class="leftSide">
+                <p class="welcome">Welcome to GX Store</p>
+                <h1 class="slogan">
+                    <span class="line1">Your Ultimate</span>
+                    <span class="line2">Gaming <span class="gradient">Destination!</span></span>
+                </h1>
+                <p class="description">
+                    GX Store — your go-to platform for discovering top-rated games,
+                    exclusive deals, and premium gaming subscriptions. Join millions of gamers
+                    who trust GX Store for the best gaming experience.
+                </p>
+                <!-- Search bar -->
+                <div class="searchBarWrapper">
+                    <div class="searchBar">
+                        <input type="text" id="searchInput" placeholder="Search for games, genres, deals..." autocomplete="off">
+                        <button class="btn searchBtn" id="searchBtn">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <circle cx="11" cy="11" r="8"></circle>
+                                <path d="M21 21l-4.35-4.35"></path>
+                            </svg>
+                            SEARCH
+                        </button>
+                    </div>
+                    <div class="searchDropdown" id="searchDropdown"></div>
+                </div>
+                <p id="searchResult" class="searchResult"></p>
+            </div>
+
+            <!-- RIGHT SIDE -->
+            <div class="imageContainer">
+                <div class="imageWrapper">
+                    <img src="https://lugx-gaming-coral.vercel.app/images/banner-image.jpg" alt="Gaming banner" onerror="handleImageError(this)">
+                    <div class="floatingCard card1">
+                        <span class="fcIcon">🎮</span>
+                        <span>10K+ Games</span>
+                    </div>
+                    <div class="floatingCard card2">
+                        <span class="fcIcon">⭐</span>
+                        <span>4.9 Rating</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- ========== DEALS & DISCOUNTS ========== -->
+    <section class="dealsContainer" id="deals">
+        <div class="deals">
+            <span class="sectionLabel">🔥 Limited Time Offers</span>
+            <div class="dealsHeader">
+                <h1>Hot Deals</h1>
+                <div class="countdownTimer" id="countdownTimer">
+                    <div class="timerBox">
+                        <span id="days">00</span>
+                        <label>Days</label>
+                    </div>
+                    <div class="timerBox">
+                        <span id="hours">00</span>
+                        <label>Hours</label>
+                    </div>
+                    <div class="timerBox">
+                        <span id="minutes">00</span>
+                        <label>Minutes</label>
+                    </div>
+                    <div class="timerBox">
+                        <span id="seconds">00</span>
+                        <label>Seconds</label>
+                    </div>
+                </div>
+            </div>
+
+            <div class="dealsCards" id="dealsCards">
+                <!-- Deal cards will be populated by JavaScript -->
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== FILTER SECTION ========== -->
+    <section class="filterSection">
+        <div class="filterContainer">
+            <h2>Browse Games</h2>
+            <div class="filters">
+                <div class="filterGroup">
+                    <label>Genre</label>
+                    <select id="filterGenre">
+                        <option value="all">All Genres</option>
+                        <option value="action">Action</option>
+                        <option value="rpg">RPG</option>
+                        <option value="adventure">Adventure</option>
+                        <option value="shooter">Shooter</option>
+                        <option value="sports">Sports</option>
+                        <option value="strategy">Strategy</option>
+                        <option value="horror">Horror</option>
+                    </select>
+                </div>
+                <div class="filterGroup">
+                    <label>Price Range</label>
+                    <select id="filterPrice">
+                        <option value="all">All Prices</option>
+                        <option value="free">Free</option>
+                        <option value="under30">Under $30</option>
+                        <option value="30-50">$30 - $50</option>
+                        <option value="50-70">$50 - $70</option>
+                        <option value="over70">Over $70</option>
+                    </select>
+                </div>
+                <div class="filterGroup">
+                    <label>Rating</label>
+                    <select id="filterRating">
+                        <option value="all">All Ratings</option>
+                        <option value="4.5">4.5+ Stars</option>
+                        <option value="4">4+ Stars</option>
+                        <option value="3.5">3.5+ Stars</option>
+                    </select>
+                </div>
+                <div class="filterGroup">
+                    <label>Sort By</label>
+                    <select id="sortBy">
+                        <option value="popular">Most Popular</option>
+                        <option value="newest">Newest First</option>
+                        <option value="price-low">Price: Low to High</option>
+                        <option value="price-high">Price: High to Low</option>
+                        <option value="rating">Highest Rated</option>
+                    </select>
+                </div>
+                <button class="btn applyFiltersBtn" id="applyFiltersBtn">Apply Filters</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== TRENDING GAMES ========== -->
+    <section class="trendingContainer" id="trending">
+        <span class="sectionLabel">🔥 Hot Right Now</span>
+        <div class="trendingHeader">
+            <h1>Trending Games</h1>
+            <button class="btn viewAllBtn" id="viewAllTrending">View All</button>
+        </div>
+
+        <div class="trendingCard" id="trendingCard">
+            <!-- Cards populated by JavaScript -->
+        </div>
+    </section>
+
+    <!-- ========== COMING SOON ========== -->
+    <section class="comingSoonContainer" id="comingSoon">
+        <div class="comingSoon">
+            <span class="sectionLabel">🚀 Coming Soon</span>
+            <h1>Pre-Order Now</h1>
+            <div class="comingSoonCards" id="comingSoonCards">
+                <!-- Cards populated by JavaScript -->
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== MOST PLAYED ========== -->
+    <section class="mostContainer" id="mostPlayed">
+        <div class="mostPlayed">
+            <span class="sectionLabel">🏆 Top Games</span>
+            <div class="mostHeader">
+                <h1>Most Played</h1>
+                <button class="btn viewAllBtn" id="viewAllMost">View All</button>
+            </div>
+            <div class="mostCards" id="mostCards">
+                <!-- Cards populated by JavaScript -->
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== SUBSCRIPTION PLANS ========== -->
+    <section class="subscriptionContainer" id="subscription">
+        <div class="subscription">
+            <span class="sectionLabel">💎 Premium Access</span>
+            <h1>Choose Your Plan</h1>
+            <p class="subDescription">Unlock exclusive games, early access, and special discounts with our subscription plans</p>
+            
+            <div class="plansGrid">
+                <!-- Basic Plan -->
+                <div class="planCard">
+                    <div class="planHeader">
+                        <h3>Basic</h3>
+                        <div class="planPrice">
+                            <span class="currency">$</span>
+                            <span class="amount">9.99</span>
+                            <span class="period">/month</span>
+                        </div>
+                    </div>
+                    <ul class="planFeatures">
+                        <li><span class="check">✓</span> Access to 100+ games</li>
+                        <li><span class="check">✓</span> 5% discount on purchases</li>
+                        <li><span class="check">✓</span> Monthly newsletter</li>
+                        <li><span class="cross">✗</span> Early access</li>
+                        <li><span class="cross">✗</span> Exclusive titles</li>
+                    </ul>
+                    <button class="btn planBtn" data-plan="basic">Get Started</button>
+                </div>
+
+                <!-- Pro Plan -->
+                <div class="planCard popular">
+                    <div class="popularBadge">MOST POPULAR</div>
+                    <div class="planHeader">
+                        <h3>Pro</h3>
+                        <div class="planPrice">
+                            <span class="currency">$</span>
+                            <span class="amount">19.99</span>
+                            <span class="period">/month</span>
+                        </div>
+                    </div>
+                    <ul class="planFeatures">
+                        <li><span class="check">✓</span> Access to 500+ games</li>
+                        <li><span class="check">✓</span> 15% discount on purchases</li>
+                        <li><span class="check">✓</span> Weekly newsletter</li>
+                        <li><span class="check">✓</span> Early access</li>
+                        <li><span class="cross">✗</span> Exclusive titles</li>
+                    </ul>
+                    <button class="btn planBtn" data-plan="pro">Get Started</button>
+                </div>
+
+                <!-- Ultimate Plan -->
+                <div class="planCard ultimate">
+                    <div class="planHeader">
+                        <h3>Ultimate</h3>
+                        <div class="planPrice">
+                            <span class="currency">$</span>
+                            <span class="amount">29.99</span>
+                            <span class="period">/month</span>
+                        </div>
+                    </div>
+                    <ul class="planFeatures">
+                        <li><span class="check">✓</span> Access to ALL games</li>
+                        <li><span class="check">✓</span> 25% discount on purchases</li>
+                        <li><span class="check">✓</span> Daily updates</li>
+                        <li><span class="check">✓</span> Early access</li>
+                        <li><span class="check">✓</span> Exclusive titles</li>
+                    </ul>
+                    <button class="btn planBtn" data-plan="ultimate">Get Started</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== GIFT CARDS ========== -->
+    <section class="giftCardsContainer" id="giftCards">
+        <div class="giftCards">
+            <span class="sectionLabel">🎁 Perfect Gift</span>
+            <h1>Gift Cards</h1>
+            <p class="giftDescription">Give the gift of gaming! Our gift cards never expire and work on any purchase.</p>
+            
+            <div class="giftCardsGrid">
+                <!-- $25 Gift Card -->
+                <div class="giftCard" data-amount="25">
+                    <div class="giftCardVisual gc-red">
+                        <div class="gcLogoArea">
+                            <span class="gcLogo">GX</span>
+                            <span class="gcTagline">Gift Card</span>
+                        </div>
+                        <div class="gcAmountArea">
+                            <span class="gcCurrency">$</span>
+                            <span class="gcAmount">25</span>
+                        </div>
+                        <div class="gcShine"></div>
+                    </div>
+                    <div class="giftCardBody">
+                        <div class="gcInfo">
+                            <h3>$25 Gift Card</h3>
+                            <p>Perfect for indie games &amp; DLCs</p>
+                        </div>
+                        <div class="gcPrice">$25.00</div>
+                        <button class="btn addGiftToCartBtn" data-amount="25" data-id="gc-25">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="21" r="1"></circle><circle cx="20" cy="21" r="1"></circle><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path></svg>
+                            Add to Cart
+                        </button>
+                    </div>
+                </div>
+
+                <!-- $50 Gift Card -->
+                <div class="giftCard" data-amount="50">
+                    <div class="giftCardVisual gc-blue">
+                        <div class="gcLogoArea">
+                            <span class="gcLogo">GX</span>
+                            <span class="gcTagline">Gift Card</span>
+                        </div>
+                        <div class="gcAmountArea">
+                            <span class="gcCurrency">$</span>
+                            <span class="gcAmount">50</span>
+                        </div>
+                        <div class="gcShine"></div>
+                    </div>
+                    <div class="giftCardBody">
+                        <div class="gcInfo">
+                            <h3>$50 Gift Card</h3>
+                            <p>Great for AAA titles &amp; bundles</p>
+                        </div>
+                        <div class="gcPrice">$50.00</div>
+                        <button class="btn addGiftToCartBtn" data-amount="50" data-id="gc-50">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="21" r="1"></circle><circle cx="20" cy="21" r="1"></circle><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path></svg>
+                            Add to Cart
+                        </button>
+                    </div>
+                </div>
+
+                <!-- $100 Gift Card -->
+                <div class="giftCard" data-amount="100">
+                    <div class="giftCardVisual gc-purple">
+                        <div class="gcLogoArea">
+                            <span class="gcLogo">GX</span>
+                            <span class="gcTagline">Gift Card</span>
+                        </div>
+                        <div class="gcAmountArea">
+                            <span class="gcCurrency">$</span>
+                            <span class="gcAmount">100</span>
+                        </div>
+                        <div class="gcShine"></div>
+                    </div>
+                    <div class="giftCardBody">
+                        <div class="gcInfo">
+                            <h3>$100 Gift Card</h3>
+                            <p>The ultimate gaming experience</p>
+                        </div>
+                        <div class="gcPrice">$100.00</div>
+                        <button class="btn addGiftToCartBtn" data-amount="100" data-id="gc-100">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="21" r="1"></circle><circle cx="20" cy="21" r="1"></circle><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path></svg>
+                            Add to Cart
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Custom Gift Card -->
+                <div class="giftCard giftCardCustom" data-amount="custom">
+                    <div class="giftCardVisual gc-green">
+                        <div class="gcLogoArea">
+                            <span class="gcLogo">GX</span>
+                            <span class="gcTagline">Gift Card</span>
+                        </div>
+                        <div class="gcAmountArea">
+                            <span class="gcAmount gcCustomLabel">Custom</span>
+                        </div>
+                        <div class="gcShine"></div>
+                    </div>
+                    <div class="giftCardBody">
+                        <div class="gcInfo">
+                            <h3>Custom Amount</h3>
+                            <p>Choose any amount from $5 to $500</p>
+                        </div>
+                        <div class="gcCustomInputRow">
+                            <span class="gcDollarSign">$</span>
+                            <input type="number" id="customGiftAmount" placeholder="Enter amount" min="5" max="500" class="gcCustomInput">
+                        </div>
+                        <button class="btn addGiftToCartBtn" data-amount="custom" data-id="gc-custom">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="21" r="1"></circle><circle cx="20" cy="21" r="1"></circle><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path></svg>
+                            Add to Cart
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== TOP CATEGORIES ========== -->
+    <section class="categoryContainer">
+        <div class="category">
+            <div class="categoryHeader">
+                <span class="sectionLabel">🎮 Browse By</span>
+                <h1>Top Categories</h1>
+            </div>
+            <div class="categoryCards" id="categoryCards">
+                <!-- Cards populated by JavaScript -->
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== BLOG SECTION ========== -->
+    <section class="blogContainer" id="blog">
+        <div class="blog">
+            <span class="sectionLabel">📰 Latest News</span>
+            <h1>Gaming Blog</h1>
+            <div class="blogGrid" id="blogGrid">
+                <!-- Blog posts populated by JavaScript -->
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== NEWSLETTER ========== -->
+    <section class="newsletterContainer">
+        <div class="newsletter">
+            <div class="newsletterContent">
+                <h2>Stay Updated!</h2>
+                <p>Subscribe to our newsletter for exclusive deals, new releases, and gaming tips.</p>
+                <div class="newsletterForm">
+                    <input type="email" id="newsletterEmail" placeholder="Enter your email">
+                    <button class="btn" id="newsletterBtn">Subscribe</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== FOOTER ========== -->
+    <footer class="footerContainer" id="contact">
+        <div class="footer">
+            <div class="footerTop">
+                <div class="footerCol">
+                    <div class="footerLogo">
+                        <span class="logoText">GX Store</span>
+                        <span class="logoAccent"></span>
+                    </div>
+                    <p>Your ultimate destination for gaming. We offer the best games at competitive prices with excellent customer service.</p>
+                    <div class="socialLinks">
+                        <a href="#" aria-label="Facebook">
+                            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"></path></svg>
+                        </a>
+                        <a href="#" aria-label="Twitter">
+                            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M23 3a10.9 10.9 0 0 1-3.14 1.53 4.48 4.48 0 0 0-7.86 3v1A10.66 10.66 0 0 1 3 4s-4 9 5 13a11.64 11.64 0 0 1-7 2c9 5 20 0 20-11.5a4.5 4.5 0 0 0-.08-.83A7.72 7.72 0 0 0 23 3z"></path></svg>
+                        </a>
+                        <a href="#" aria-label="Instagram">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg>
+                        </a>
+                        <a href="#" aria-label="YouTube">
+                            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M22.54 6.42a2.78 2.78 0 0 0-1.94-2C18.88 4 12 4 12 4s-6.88 0-8.6.46a2.78 2.78 0 0 0-1.94 2A29 29 0 0 0 1 11.75a29 29 0 0 0 .46 5.33A2.78 2.78 0 0 0 3.4 19c1.72.46 8.6.46 8.6.46s6.88 0 8.6-.46a2.78 2.78 0 0 0 1.94-2 29 29 0 0 0 .46-5.25 29 29 0 0 0-.46-5.33z"></path><polygon points="9.75 15.02 15.5 11.75 9.75 8.48 9.75 15.02" fill="#fff"></polygon></svg>
+                        </a>
+                    </div>
+                </div>
+                <div class="footerCol">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="pages/shop.html">Shop</a></li>
+                        <li><a href="pages/deals.html">Deals</a></li>
+                        <li><a href="pages/categories.html">Categories</a></li>
+                        <li><a href="pages/blog.html">Blog</a></li>
+                    </ul>
+                </div>
+                <div class="footerCol">
+                    <h4>Support</h4>
+                    <ul>
+                        <li><a href="pages/about.html">About Us</a></li>
+                        <li><a href="pages/contact.html">Contact Us</a></li>
+                        <li><a href="pages/wishlist.html">Wishlist</a></li>
+                        <li><a href="pages/cart.html">Cart</a></li>
+                        <li><a href="pages/checkout.html">Checkout</a></li>
+                    </ul>
+                </div>
+                <div class="footerCol">
+                    <h4>Contact</h4>
+                    <ul class="contactInfo">
+                        <li>
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
+                            <span>123 Gaming Street, Digital City</span>
+                        </li>
+                        <li>
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
+                            <span>+1 234 567 890</span>
+                        </li>
+                        <li>
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
+                            <span>support@gxstore.com</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footerBottom">
+                <p>copyright &copy; <span id="footerYear">2026</span> GX Store. All rights reserved.</p>
+                <div class="footerLinks">
+                    <a href="#">Privacy Policy</a>
+                    <a href="#">Terms of Service</a>
+                    <a href="#">Cookie Policy</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ========== SIGN-IN MODAL ========== -->
+    <div class="modalOverlay" id="modalOverlay">
+        <div class="modal">
+            <button class="modalClose" id="modalClose">&times;</button>
+            <div class="modalHeader">
+                <h2>Welcome Back!</h2>
+                <p>Sign in to access your account</p>
+            </div>
+            <div class="modalTabs">
+                <button class="tabBtn active" data-tab="login">Login</button>
+                <button class="tabBtn" data-tab="register">Register</button>
+            </div>
+            <form class="modalForm" id="loginForm">
+                <div class="inputGroup">
+                    <input type="text" id="modalUsername" placeholder="Username" required>
+                </div>
+                <div class="inputGroup">
+                    <input type="password" id="modalPassword" placeholder="Password" required>
+                </div>
+                <div class="formOptions">
+                    <label class="rememberMe">
+                        <input type="checkbox" id="rememberMe">
+                        <span>Remember me</span>
+                    </label>
+                    <a href="#" class="forgotPassword">Forgot Password?</a>
+                </div>
+                <button type="submit" class="btn modalSubmit">Sign In</button>
+            </form>
+            <form class="modalForm hidden" id="registerForm">
+                <div class="inputGroup">
+                    <input type="text" id="registerUsername" placeholder="Username" required>
+                </div>
+                <div class="inputGroup">
+                    <input type="email" id="registerEmail" placeholder="Email" required>
+                </div>
+                <div class="inputGroup">
+                    <input type="password" id="registerPassword" placeholder="Password" required>
+                </div>
+                <div class="inputGroup">
+                    <input type="password" id="confirmPassword" placeholder="Confirm Password" required>
+                </div>
+                <button type="submit" class="btn modalSubmit">Create Account</button>
+            </form>
+            <p id="modalMsg" class="modalMsg"></p>
+            <div class="socialLogin">
+                <p>Or continue with</p>
+                <div class="socialBtns">
+                    <button class="socialBtn google">Google</button>
+                    <button class="socialBtn facebook">Facebook</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ========== TOAST NOTIFICATIONS ========== -->
+    <div class="toastContainer" id="toastContainer"></div>
+
+    <script src="js/data.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>

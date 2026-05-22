@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="GX Store - Your Wishlist">
+    <title>Wishlist - GX Store</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../style.css">
+    <link rel="stylesheet" href="../css/pages.css">
+</head>
+<body>
+    <header class="headerContainer" id="header">
+        <div class="header">
+            <a href="../index.html" class="logo">
+                <span class="logoText">GX Store</span>
+                <span class="logoAccent"></span>
+            </a>
+            <button class="menuToggle" id="menuToggle" aria-label="Toggle navigation"><span></span><span></span><span></span></button>
+            <nav class="headerLinks" id="headerLinks">
+                <a href="../index.html">Home</a>
+                <a href="shop.html">Shop</a>
+                <a href="deals.html">Deals</a>
+                <a href="categories.html">Categories</a>
+                <a href="blog.html">Blog</a>
+                <a href="about.html">About</a>
+            </nav>
+            <div class="headerActions">
+                <button class="themeToggle" id="themeToggle" aria-label="Toggle theme">
+                    <svg class="sunIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"></circle><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"></path></svg>
+                    <svg class="moonIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
+                </button>
+                <button class="headerBtn wishlistBtn" id="wishlistBtnHeader" style="background: var(--primary-color);">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>
+                    <span class="badge" id="wishlistCount">0</span>
+                </button>
+                <button class="headerBtn cartBtn" id="cartBtn">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="21" r="1"></circle><circle cx="20" cy="21" r="1"></circle><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path></svg>
+                    <span class="badge" id="cartCount">0</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- ========== CART SIDEBAR ========== -->
+    <div class="cartSidebar" id="cartSidebar">
+        <div class="cartHeader">
+            <h3>Your Cart</h3>
+            <button class="closeCart" id="closeCart">&times;</button>
+        </div>
+        <div class="cartItems" id="cartItems">
+            <div class="emptyCart">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                    <circle cx="9" cy="21" r="1"></circle>
+                    <circle cx="20" cy="21" r="1"></circle>
+                    <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+                </svg>
+                <p>Your cart is empty</p>
+            </div>
+        </div>
+        <div class="cartFooter">
+            <div class="cartTotal">
+                <span>Total:</span>
+                <span id="cartTotal">$0.00</span>
+            </div>
+            <button class="btn checkoutBtn" id="checkoutBtn">Proceed to Checkout</button>
+            <a href="cart.html" class="btn viewCartBtn">View Full Cart</a>
+        </div>
+    </div>
+
+    <section class="pageHeader">
+        <div class="pageHeaderContent">
+            <h1>❤️ Your Wishlist</h1>
+            <p>Games you've saved for later</p>
+        </div>
+    </section>
+
+    <main class="wishlistPageContainer">
+        <div class="wishlistGrid" id="wishlistGrid"></div>
+        <div id="emptyWishlistPage" style="display: none; text-align: center; padding: 80px 20px;">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" style="width: 100px; height: 100px; color: var(--text-secondary); opacity: 0.5; margin-bottom: 20px;"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>
+            <h2 style="font-size: 24px; color: var(--text-primary); margin-bottom: 10px;">Your wishlist is empty</h2>
+            <p style="color: var(--text-secondary); margin-bottom: 25px;">Start adding games you love!</p>
+            <a href="shop.html" class="btn">Browse Games</a>
+        </div>
+    </main>
+
+    <footer class="footerContainer">
+        <div class="footer"><div class="footerBottom"><p>copyright &copy; <span id="footerYear">2026</span> GX Store. All rights reserved.</p></div></div>
+    </footer>
+
+    <div class="toastContainer" id="toastContainer"></div>
+
+    <script src="../js/data.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const wishlist = getWishlist();
+            updateCartCount();
+            updateWishlistCount();
+            
+            // Cart Sidebar Elements
+            const cartSidebar = document.getElementById('cartSidebar');
+            const cartBtn = document.getElementById('cartBtn');
+            const closeCart = document.getElementById('closeCart');
+            const cartItems = document.getElementById('cartItems');
+            const cartTotal = document.getElementById('cartTotal');
+            const checkoutBtn = document.getElementById('checkoutBtn');
+            
+            // Update Cart UI
+            function updateCartUI() {
+                const currentCart = getCart();
+                if (currentCart.length === 0) {
+                    cartItems.innerHTML = '<div class="emptyCart"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="9" cy="21" r="1"></circle><circle cx="20" cy="21" r="1"></circle><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path></svg><p>Your cart is empty</p></div>';
+                } else {
+                    cartItems.innerHTML = currentCart.map(function(item) {
+                        return '<div class="cartItem">' +
+                            '<img src="' + item.image + '" alt="' + item.name + '" onerror="handleImageError(this)">' +
+                            '<div class="cartItemInfo">' +
+                                '<h4>' + item.name + '</h4>' +
+                                '<span class="price">$' + item.price.toFixed(2) + '</span>' +
+                                '<div class="cartItemQty">' +
+                                    '<button onclick="updateItemQty(\'' + item.id + '\', -1)">-</button>' +
+                                    '<span>' + item.quantity + '</span>' +
+                                    '<button onclick="updateItemQty(\'' + item.id + '\', 1)">+</button>' +
+                                '</div>' +
+                            '</div>' +
+                            '<button class="removeItem" onclick="removeCartItem(\'' + item.id + '\')" >×</button>' +
+                        '</div>';
+                    }).join('');
+                }
+                cartTotal.textContent = '$' + getCartTotal().toFixed(2);
+            }
+            
+            // Cart Quantity Functions
+            window.updateItemQty = function(id, change) {
+                let cartData = getCart();
+                const item = cartData.find(function(i) { return String(i.id) === String(id); });
+                if (item) {
+                    item.quantity += change;
+                    if (item.quantity <= 0) {
+                        cartData = cartData.filter(function(i) { return String(i.id) !== String(id); });
+                    }
+                    saveCart(cartData);
+                    updateCartUI();
+                    updateCartCount();
+                }
+            };
+            
+            window.removeCartItem = function(id) {
+                removeFromCart(id);
+                updateCartUI();
+                updateCartCount();
+            };
+            
+            // Cart Sidebar Events
+            cartBtn.addEventListener('click', function() {
+                cartSidebar.classList.toggle('active');
+            });
+            
+            closeCart.addEventListener('click', function() {
+                cartSidebar.classList.remove('active');
+            });
+            
+            // Checkout Button
+            checkoutBtn.addEventListener('click', function() {
+                const cart = getCart();
+                if (cart.length === 0) {
+                    showToast('Your cart is empty!', 'error');
+                    return;
+                }
+                window.location.href = 'checkout.html';
+            });
+            
+            // Initial Cart UI Update
+            updateCartUI();
+            
+            // Render Wishlist
+            if (wishlist.length === 0) {
+                document.getElementById('wishlistGrid').style.display = 'none';
+                document.getElementById('emptyWishlistPage').style.display = 'block';
+            } else {
+                const grid = document.getElementById('wishlistGrid');
+                grid.innerHTML = wishlist.map(function(item) {
+                    const game = gamesData.find(function(g) { return g.id == item.id; }) || item;
+                    return '<div class="gameCard">' +
+                        '<button class="cardWishlist active" data-id="' + item.id + '" title="Remove from Wishlist">' +
+                            '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>' +
+                        '</button>' +
+                        '<span class="platformBadge">' + (game.platform || 'Steam') + '</span>' +
+                        '<a href="game.html?id=' + item.id + '"><img src="' + item.image + '" alt="' + item.name + '" onerror="handleImageError(this)"></a>' +
+                        '<div class="gameCardInfo">' +
+                            '<span class="gameCategory">' + (game.category || 'Game') + '</span>' +
+                            '<h3>' + item.name + '</h3>' +
+                            '<div class="gamePrice">' + formatPrice(item.price) + '</div>' +
+                            '<button class="btn addToCartBtn" data-id="' + item.id + '">Add to Cart</button>' +
+                        '</div>' +
+                    '</div>';
+                }).join('');
+                
+                document.querySelectorAll('.cardWishlist').forEach(function(btn) {
+                    btn.addEventListener('click', function() {
+                        const id = parseInt(this.dataset.id);
+                        let wl = getWishlist();
+                        wl = wl.filter(function(i) { return i.id !== id; });
+                        saveWishlist(wl);
+                        location.reload();
+                    });
+                });
+                
+                document.querySelectorAll('.addToCartBtn').forEach(function(btn) {
+                    btn.addEventListener('click', function() {
+                        const id = parseInt(this.dataset.id);
+                        const game = gamesData.find(function(g) { return g.id === id; });
+                        if (game) {
+                            addToCart(game);
+                            updateCartUI();
+                            updateCartCount();
+                        }
+                    });
+                });
+            }
+            
+            document.getElementById('themeToggle').addEventListener('click', toggleTheme);
+            document.getElementById('menuToggle').addEventListener('click', function() {
+                this.classList.toggle('active');
+                document.getElementById('headerLinks').classList.toggle('active');
+            });
+            document.getElementById('footerYear').textContent = new Date().getFullYear();
+        });
+    </script>
+</body>
+</html>

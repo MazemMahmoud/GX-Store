@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="GX Store - Browse and shop the best games across all platforms. Find your next favorite game!">
+    <title>Shop Games - GX Store</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../style.css">
+    <link rel="stylesheet" href="../css/pages.css">
+</head>
+<body>
+    <!-- ========== HEADER ========== -->
+    <header class="headerContainer" id="header">
+        <div class="header">
+            <a href="../index.html" class="logo">
+                <span class="logoText">GX Store</span>
+                <span class="logoAccent"></span>
+            </a>
+
+            <button class="menuToggle" id="menuToggle" aria-label="Toggle navigation">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+
+            <nav class="headerLinks" id="headerLinks">
+                <a href="../index.html">Home</a>
+                <a href="shop.html" class="active">Shop</a>
+                <a href="deals.html">Deals</a>
+                <a href="categories.html">Categories</a>
+                <a href="blog.html">Blog</a>
+                <a href="about.html">About</a>
+            </nav>
+
+            <div class="headerActions">
+                <button class="themeToggle" id="themeToggle" aria-label="Toggle theme">
+                    <svg class="sunIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="12" cy="12" r="5"></circle>
+                        <path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"></path>
+                    </svg>
+                    <svg class="moonIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+                    </svg>
+                </button>
+
+                <button class="headerBtn wishlistBtn" id="wishlistBtn">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+                    </svg>
+                    <span class="badge" id="wishlistCount">0</span>
+                </button>
+
+                <button class="headerBtn cartBtn" id="cartBtn">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="9" cy="21" r="1"></circle>
+                        <circle cx="20" cy="21" r="1"></circle>
+                        <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+                    </svg>
+                    <span class="badge" id="cartCount">0</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- ========== PAGE HEADER ========== -->
+    <section class="pageHeader">
+        <div class="pageHeaderContent">
+            <h1>🎮 Shop All Games</h1>
+            <p>Browse our collection of <span id="totalGames">70</span> amazing games</p>
+        </div>
+    </section>
+
+    <!-- ========== FILTERS - FIXED WITH APPLY BUTTON ========== -->
+    <section class="filterSection">
+        <div class="filterContainer">
+            <div class="filters">
+                <div class="filterGroup" style="flex: 2; min-width: 280px;">
+                    <label>🔍 Search Games</label>
+                    <input type="text" id="searchInput" placeholder="Search by name, category, or developer..." style="padding: 14px 18px; font-size: 15px;">
+                </div>
+                <div class="filterGroup">
+                    <label>Genre</label>
+                    <select id="filterGenre">
+                        <option value="all">All Genres</option>
+                        <option value="action">Action</option>
+                        <option value="rpg">RPG</option>
+                        <option value="adventure">Adventure</option>
+                        <option value="shooter">Shooter</option>
+                        <option value="sports">Sports</option>
+                        <option value="strategy">Strategy</option>
+                        <option value="horror">Horror</option>
+                    </select>
+                </div>
+                <div class="filterGroup">
+                    <label>Price Range</label>
+                    <select id="filterPrice">
+                        <option value="all">All Prices</option>
+                        <option value="free">Free</option>
+                        <option value="under30">Under $30</option>
+                        <option value="30-50">$30 - $50</option>
+                        <option value="50-70">$50 - $70</option>
+                        <option value="over70">Over $70</option>
+                    </select>
+                </div>
+                <div class="filterGroup">
+                    <label>Rating</label>
+                    <select id="filterRating">
+                        <option value="all">All Ratings</option>
+                        <option value="4.5">4.5+ Stars</option>
+                        <option value="4">4+ Stars</option>
+                        <option value="3.5">3.5+ Stars</option>
+                    </select>
+                </div>
+                <div class="filterGroup">
+                    <label>Sort By</label>
+                    <select id="sortBy">
+                        <option value="popular">Most Popular</option>
+                        <option value="newest">Newest First</option>
+                        <option value="price-low">Price: Low to High</option>
+                        <option value="price-high">Price: High to Low</option>
+                        <option value="rating">Highest Rated</option>
+                    </select>
+                </div>
+                <button class="btn applyFiltersBtn" id="applyFiltersBtn" style="padding: 14px 30px; font-size: 14px;">
+                    🔍 Apply Filters
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== GAMES GRID ========== -->
+    <section class="gamesGridContainer">
+        <div class="gamesGrid" id="gamesGrid">
+            <!-- Games will be populated by JavaScript -->
+        </div>
+    </section>
+
+    <!-- ========== CART SIDEBAR ========== -->
+    <div class="cartSidebar" id="cartSidebar">
+        <div class="cartHeader">
+            <h3>Your Cart</h3>
+            <button class="closeCart" id="closeCart">&times;</button>
+        </div>
+        <div class="cartItems" id="cartItems">
+            <div class="emptyCart">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                    <circle cx="9" cy="21" r="1"></circle>
+                    <circle cx="20" cy="21" r="1"></circle>
+                    <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+                </svg>
+                <p>Your cart is empty</p>
+            </div>
+        </div>
+        <div class="cartFooter">
+            <div class="cartTotal">
+                <span>Total:</span>
+                <span id="cartTotal">$0.00</span>
+            </div>
+            <button class="btn checkoutBtn" onclick="proceedToCheckout()">Proceed to Checkout</button>
+            <a href="cart.html" class="btn viewCartBtn">View Full Cart</a>
+        </div>
+    </div>
+
+    <!-- ========== WISHLIST SIDEBAR ========== -->
+    <div class="wishlistSidebar" id="wishlistSidebar">
+        <div class="wishlistHeader">
+            <h3>Your Wishlist</h3>
+            <button class="closeWishlist" id="closeWishlist">&times;</button>
+        </div>
+        <div class="wishlistItems" id="wishlistItems">
+            <div class="emptyWishlist">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                    <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+                </svg>
+                <p>Your wishlist is empty</p>
+            </div>
+        </div>
+        <div class="wishlistFooter">
+            <a href="wishlist.html" class="btn viewWishlistBtn">View Full Wishlist</a>
+        </div>
+    </div>
+
+    <!-- ========== FOOTER ========== -->
+    <footer class="footerContainer">
+        <div class="footer">
+            <div class="footerBottom">
+                <p>copyright &copy; <span id="footerYear">2026</span> GX Store. All rights reserved.</p>
+                <div class="footerLinks">
+                    <a href="about.html">About Us</a>
+                    <a href="contact.html">Contact</a>
+                    <a href="#">Privacy Policy</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ========== TOAST NOTIFICATIONS ========== -->
+    <div class="toastContainer" id="toastContainer"></div>
+
+    <script src="../js/data.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Elements
+            const gamesGrid = document.getElementById('gamesGrid');
+            const searchInput = document.getElementById('searchInput');
+            const filterGenre = document.getElementById('filterGenre');
+            const filterPrice = document.getElementById('filterPrice');
+            const filterRating = document.getElementById('filterRating');
+            const sortBy = document.getElementById('sortBy');
+            const applyFiltersBtn = document.getElementById('applyFiltersBtn');
+            const totalGamesEl = document.getElementById('totalGames');
+            
+            // Cart & Wishlist
+            const cartSidebar = document.getElementById('cartSidebar');
+            const cartBtn = document.getElementById('cartBtn');
+            const closeCart = document.getElementById('closeCart');
+            const cartItems = document.getElementById('cartItems');
+            const cartTotal = document.getElementById('cartTotal');
+            const wishlistSidebar = document.getElementById('wishlistSidebar');
+            const wishlistBtn = document.getElementById('wishlistBtn');
+            const closeWishlist = document.getElementById('closeWishlist');
+            const wishlistItems = document.getElementById('wishlistItems');
+            
+            // Update total games count
+            if (totalGamesEl) {
+                totalGamesEl.textContent = gamesData.length;
+            }
+            
+            // Update cart & wishlist counts
+            updateCartCount();
+            updateWishlistCount();
+            updateCartUI();
+            updateWishlistUI();
+            
+            // Render games
+            function renderGames(games) {
+                if (games.length === 0) {
+                    gamesGrid.innerHTML = '<div class="noResults"><h3>No games found</h3><p>Try adjusting your filters</p></div>';
+                    return;
+                }
+                
+                gamesGrid.innerHTML = games.map(function(game) {
+                    const gameIsInWishlist = isInWishlist(game.id);
+                    const priceDisplay = game.price === 0 ? '<span style="color: var(--success-color);">Free to Play</span>' : '$' + game.price.toFixed(2);
+                    
+                    return '<div class="gameCard" data-id="' + game.id + '">' +
+                        '<button class="cardWishlist ' + (gameIsInWishlist ? 'active' : '') + '" data-id="' + game.id + '" title="Add to Wishlist">' +
+                            '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">' +
+                                '<path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>' +
+                            '</svg>' +
+                        '</button>' +
+                        '<span class="platformBadge">' + game.platform + '</span>' +
+                        '<a href="game.html?id=' + game.id + '">' +
+                            '<img src="' + game.image + '" alt="' + game.name + '" onerror="handleImageError(this)">' +
+                        '</a>' +
+                        '<div class="gameCardInfo">' +
+                            '<span class="gameCategory">' + game.category + '</span>' +
+                            '<h3><a href="game.html?id=' + game.id + '">' + game.name + '</a></h3>' +
+                            '<div class="gameRating">' +
+                                '<span class="stars">' + renderStars(game.rating) + '</span>' +
+                                '<span>(' + game.rating + ')</span>' +
+                            '</div>' +
+                            '<div class="gamePrice">' + priceDisplay + '</div>' +
+                            '<button class="btn addToCartBtn" data-id="' + game.id + '">' + (game.price === 0 ? 'Get Now' : 'Add to Cart') + '</button>' +
+                        '</div>' +
+                    '</div>';
+                }).join('');
+                
+                attachGameEvents();
+            }
+            
+            // Filter games
+            function filterGames() {
+                let filtered = [...gamesData];
+                
+                // Search
+                const search = searchInput.value.toLowerCase();
+                if (search) {
+                    filtered = filtered.filter(function(game) {
+                        return game.name.toLowerCase().includes(search) || 
+                               game.category.toLowerCase().includes(search) ||
+                               game.developer.toLowerCase().includes(search);
+                    });
+                }
+                
+                // Genre
+                const genre = filterGenre.value;
+                if (genre !== 'all') {
+                    filtered = filtered.filter(function(game) { return game.genre === genre; });
+                }
+                
+                // Price
+                const price = filterPrice.value;
+                if (price !== 'all') {
+                    filtered = filtered.filter(function(game) {
+                        if (price === 'free') return game.price === 0;
+                        if (price === 'under30') return game.price > 0 && game.price < 30;
+                        if (price === '30-50') return game.price >= 30 && game.price <= 50;
+                        if (price === '50-70') return game.price > 50 && game.price <= 70;
+                        if (price === 'over70') return game.price > 70;
+                        return true;
+                    });
+                }
+                
+                // Rating
+                const rating = filterRating.value;
+                if (rating !== 'all') {
+                    filtered = filtered.filter(function(game) { return game.rating >= parseFloat(rating); });
+                }
+                
+                // Sort
+                const sort = sortBy.value;
+                if (sort === 'popular') {
+                    filtered.sort(function(a, b) { return b.rating - a.rating; });
+                } else if (sort === 'price-low') {
+                    filtered.sort(function(a, b) { return a.price - b.price; });
+                } else if (sort === 'price-high') {
+                    filtered.sort(function(a, b) { return b.price - a.price; });
+                } else if (sort === 'rating') {
+                    filtered.sort(function(a, b) { return b.rating - a.rating; });
+                }
+                
+                renderGames(filtered);
+                
+                // Update count
+                document.getElementById('totalGames').textContent = filtered.length;
+            }
+            
+            // Attach events
+            function attachGameEvents() {
+                // Add to cart
+                document.querySelectorAll('.addToCartBtn').forEach(function(btn) {
+                    btn.addEventListener('click', function() {
+                        const id = parseInt(this.dataset.id);
+                        const game = gamesData.find(function(g) { return g.id === id; });
+                        if (game) {
+                            addToCart(game);
+                            updateCartUI();
+                        }
+                    });
+                });
+                
+                // Wishlist
+                document.querySelectorAll('.cardWishlist').forEach(function(btn) {
+                    btn.addEventListener('click', function() {
+                        const id = parseInt(this.dataset.id);
+                        const game = gamesData.find(function(g) { return g.id === id; });
+                        if (game) {
+                            toggleWishlist(game);
+                            this.classList.toggle('active');
+                            updateWishlistUI();
+                        }
+                    });
+                });
+            }
+            
+            // Cart UI
+            // Cart item functions
+            window.updateItemQty = function(id, change) {
+                let cartData = getCart();
+                const item = cartData.find(function(i) { return String(i.id) === String(id); });
+                if (item) {
+                    item.quantity += change;
+                    if (item.quantity <= 0) {
+                        cartData = cartData.filter(function(i) { return String(i.id) !== String(id); });
+                    }
+                    saveCart(cartData);
+                    updateCartUI();
+                    updateCartCount();
+                }
+            };
+            
+            window.removeCartItem = function(id) {
+                let cartData = getCart();
+                cartData = cartData.filter(function(i) { return String(i.id) !== String(id); });
+                saveCart(cartData);
+                updateCartUI();
+                updateCartCount();
+                showToast('Item removed from cart', 'info');
+            };
+            
+            function updateCartUI() {
+                const currentCart = getCart();
+                if (currentCart.length === 0) {
+                    cartItems.innerHTML = '<div class="emptyCart"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="9" cy="21" r="1"></circle><circle cx="20" cy="21" r="1"></circle><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path></svg><p>Your cart is empty</p></div>';
+                } else {
+                    cartItems.innerHTML = currentCart.map(function(item) {
+                        return '<div class="cartItem"><img src="' + item.image + '" alt="' + item.name + '" onerror="handleImageError(this)"><div class="cartItemInfo"><h4>' + item.name + '</h4><span class="price">$' + item.price.toFixed(2) + '</span><div class="cartItemQty"><button onclick="updateItemQty(\'' + item.id + '\', -1)">-</button><span>' + item.quantity + '</span><button onclick="updateItemQty(\'' + item.id + '\', 1)">+</button></div></div><button class="removeItem" onclick="removeCartItem(\'' + item.id + '\')">×</button></div>';
+                    }).join('');
+                }
+                cartTotal.textContent = '$' + getCartTotal().toFixed(2);
+            }
+            
+            function updateWishlistUI() {
+                const currentWishlist = getWishlist();
+                if (currentWishlist.length === 0) {
+                    wishlistItems.innerHTML = '<div class="emptyWishlist"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg><p>Your wishlist is empty</p></div>';
+                } else {
+                    wishlistItems.innerHTML = currentWishlist.map(function(item) {
+                        return '<div class="wishlistItem"><img src="' + item.image + '" alt="' + item.name + '" onerror="handleImageError(this)"><div class="wishlistItemInfo"><h4>' + item.name + '</h4><span class="price">' + formatPrice(item.price) + '</span></div><button class="removeItem" onclick="window.parent.removeWishlistItem(' + item.id + ')">×</button></div>';
+                    }).join('');
+                }
+            }
+            
+            // Wishlist remove function
+            window.removeWishlistItem = function(id) {
+                let wl = getWishlist();
+                wl = wl.filter(function(item) { return item.id !== id; });
+                saveWishlist(wl);
+                updateWishlistCount();
+                updateWishlistUI();
+            };
+            
+            // Apply Filters button click
+            applyFiltersBtn.addEventListener('click', filterGames);
+            
+            // Enter key on search
+            searchInput.addEventListener('keypress', function(e) {
+                if (e.key === 'Enter') {
+                    filterGames();
+                }
+            });
+            
+            // Theme toggle
+            document.getElementById('themeToggle').addEventListener('click', toggleTheme);
+            
+            // Mobile menu
+            document.getElementById('menuToggle').addEventListener('click', function() {
+                this.classList.toggle('active');
+                document.getElementById('headerLinks').classList.toggle('active');
+            });
+            
+            // Cart sidebar
+            cartBtn.addEventListener('click', function() {
+                cartSidebar.classList.toggle('active');
+            });
+            closeCart.addEventListener('click', function() {
+                cartSidebar.classList.remove('active');
+            });
+            
+            // Wishlist sidebar
+            wishlistBtn.addEventListener('click', function() {
+                wishlistSidebar.classList.toggle('active');
+            });
+            closeWishlist.addEventListener('click', function() {
+                wishlistSidebar.classList.remove('active');
+            });
+            
+            // Set footer year
+            document.getElementById('footerYear').textContent = new Date().getFullYear();
+            
+            // Proceed to checkout function
+            window.proceedToCheckout = function() {
+                const cart = getCart();
+                if (cart.length === 0) {
+                    showToast('Your cart is empty!', 'error');
+                    return;
+                }
+                window.location.href = 'checkout.html';
+            };
+            
+            // Read URL params and apply filters (from home page filter redirect)
+            (function() {
+                const urlParams = new URLSearchParams(window.location.search);
+                if (urlParams.get('genre')) {
+                    filterGenre.value = urlParams.get('genre') || 'all';
+                }
+                if (urlParams.get('price')) {
+                    filterPrice.value = urlParams.get('price') || 'all';
+                }
+                if (urlParams.get('rating')) {
+                    filterRating.value = urlParams.get('rating') || 'all';
+                }
+                if (urlParams.get('sort')) {
+                    sortBy.value = urlParams.get('sort') || 'popular';
+                }
+                // Pre-fill search from ?q= param (from home search dropdown)
+                if (urlParams.get('q')) {
+                    searchInput.value = urlParams.get('q');
+                }
+            })();
+            
+            // Initial render
+            filterGames();
+        });
+    </script>
+</body>
+</html>

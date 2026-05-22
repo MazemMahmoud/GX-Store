@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="GX Store - Gaming Blog">
+    <title>Blog - GX Store</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../style.css">
+    <link rel="stylesheet" href="../css/pages.css">
+</head>
+<body>
+    <header class="headerContainer" id="header">
+        <div class="header">
+            <a href="../index.html" class="logo"><span class="logoText">GX Store</span><span class="logoAccent"></span></a>
+            <button class="menuToggle" id="menuToggle" aria-label="Toggle navigation"><span></span><span></span><span></span></button>
+            <nav class="headerLinks" id="headerLinks">
+                <a href="../index.html">Home</a><a href="shop.html">Shop</a><a href="deals.html">Deals</a><a href="categories.html">Categories</a><a href="blog.html" class="active">Blog</a><a href="about.html">About</a>
+            </nav>
+            <div class="headerActions">
+                <button class="themeToggle" id="themeToggle" aria-label="Toggle theme">
+                    <svg class="sunIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"></circle><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"></path></svg>
+                    <svg class="moonIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
+                </button>
+                <button class="headerBtn wishlistBtn" onclick="window.location.href='wishlist.html'"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg><span class="badge" id="wishlistCount">0</span></button>
+                <button class="headerBtn cartBtn" onclick="window.location.href='cart.html'"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="21" r="1"></circle><circle cx="20" cy="21" r="1"></circle><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path></svg><span class="badge" id="cartCount">0</span></button>
+            </div>
+        </div>
+    </header>
+
+    <section class="pageHeader">
+        <div class="pageHeaderContent">
+            <h1>📰 Gaming Blog</h1>
+            <p>Latest news, reviews, and guides</p>
+        </div>
+    </section>
+
+    <main class="blogPageContainer">
+        <div class="blogPageGrid" id="blogGrid"></div>
+    </main>
+
+    <footer class="footerContainer"><div class="footer"><div class="footerBottom"><p>copyright &copy; <span id="footerYear">2026</span> GX Store. All rights reserved.</p></div></div></footer>
+    <div class="toastContainer" id="toastContainer"></div>
+
+    <script src="../js/data.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            updateCartCount();
+            updateWishlistCount();
+            
+            const grid = document.getElementById('blogGrid');
+            grid.innerHTML = blogData.map(function(post) {
+                return '<div class="blogCard">' +
+                    '<img src="' + post.image + '" alt="' + post.title + '" onerror="handleImageError(this)">' +
+                    '<div class="blogCardInfo">' +
+                        '<div class="meta"><span>' + post.category + '</span><span>' + post.date + '</span></div>' +
+                        '<h3>' + post.title + '</h3>' +
+                        '<p>' + post.excerpt + '</p>' +
+                        '<a href="#" class="readMore">Read More →</a>' +
+                    '</div>' +
+                '</div>';
+            }).join('');
+            
+            document.getElementById('themeToggle').addEventListener('click', toggleTheme);
+            document.getElementById('menuToggle').addEventListener('click', function() {
+                this.classList.toggle('active');
+                document.getElementById('headerLinks').classList.toggle('active');
+            });
+            document.getElementById('footerYear').textContent = new Date().getFullYear();
+        });
+    </script>
+</body>
+</html>

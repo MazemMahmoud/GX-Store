@@ -1,0 +1,1150 @@
+/* ====== PAGE HEADER ====== */
+.pageHeader {
+    background: var(--gradient-dark);
+    padding: 140px 30px 80px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+}
+
+.pageHeader::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: 
+        radial-gradient(circle at 20% 80%, rgba(238, 98, 107, 0.15) 0%, transparent 50%),
+        radial-gradient(circle at 80% 20%, rgba(0, 113, 248, 0.15) 0%, transparent 50%);
+    pointer-events: none;
+}
+
+.pageHeaderContent {
+    max-width: 800px;
+    margin: 0 auto;
+    position: relative;
+    z-index: 1;
+}
+
+.pageHeader h1 {
+    font-size: 48px;
+    font-weight: 800;
+    color: var(--text-light);
+    margin-bottom: 15px;
+}
+
+.pageHeader p {
+    font-size: 18px;
+    color: rgba(255, 255, 255, 0.7);
+}
+
+.pageHeader.dealsHeader {
+    padding: 140px 30px 60px;
+}
+
+.pageHeader.dealsHeader .fireIcon {
+    font-size: 48px;
+    display: block;
+    margin-bottom: 10px;
+}
+
+.dealsHeader .countdownTimer {
+    justify-content: center;
+    margin-top: 30px;
+}
+
+/* ====== SHOP PAGE - FIXED SEARCH ====== */
+.gamesGridContainer {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 40px 30px 80px;
+}
+
+.gamesGrid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 25px;
+}
+
+.gameCard {
+    background: var(--card-bg);
+    border-radius: var(--card-radius);
+    overflow: hidden;
+    box-shadow: 0 10px 30px var(--shadow-color);
+    transition: var(--transition);
+    position: relative;
+}
+
+.gameCard:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 20px 40px var(--shadow-strong);
+}
+
+.gameCard > a {
+    display: block;
+}
+
+.gameCard > a img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+    transition: transform 0.5s ease;
+}
+
+.gameCard:hover > a img {
+    transform: scale(1.05);
+}
+
+.gameCardInfo {
+    padding: 20px;
+}
+
+.gameCardInfo h3 a {
+    color: var(--text-primary);
+}
+
+.gameCardInfo h3 a:hover {
+    color: var(--primary-color);
+}
+
+.gamePrice {
+    margin-bottom: 15px;
+}
+
+.noResults {
+    grid-column: 1 / -1;
+    text-align: center;
+    padding: 80px 20px;
+    background: var(--card-bg);
+    border-radius: var(--card-radius);
+}
+
+.noResults h3 {
+    font-size: 24px;
+    color: var(--text-primary);
+    margin-bottom: 10px;
+}
+
+.noResults p {
+    color: var(--text-secondary);
+}
+
+/* ====== DEALS PAGE ====== */
+.dealsPageContainer {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 40px 30px 80px;
+}
+
+.dealsGrid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 30px;
+}
+
+.dealCardLarge {
+    background: var(--card-bg);
+    border-radius: var(--card-radius);
+    overflow: hidden;
+    box-shadow: 0 10px 30px var(--shadow-color);
+    transition: var(--transition);
+    position: relative;
+}
+
+.dealCardLarge:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 20px 40px var(--shadow-strong);
+}
+
+.dealCardLarge .dealDiscount {
+    position: absolute;
+    top: 15px;
+    left: 15px;
+    background: var(--primary-color);
+    color: var(--text-light);
+    padding: 10px 18px;
+    border-radius: 20px;
+    font-size: 16px;
+    font-weight: 700;
+    z-index: 10;
+}
+
+.dealCardLarge .platformBadge {
+    position: absolute;
+    top: 15px;
+    right: 15px;
+    background: var(--secondary-color);
+    color: var(--text-light);
+    padding: 6px 14px;
+    border-radius: 15px;
+    font-size: 12px;
+    font-weight: 600;
+    z-index: 10;
+}
+
+.dealCardLarge img {
+    width: 100%;
+    height: 220px;
+    object-fit: cover;
+}
+
+.dealCardLarge .dealCardInfo {
+    padding: 25px;
+}
+
+.dealCardLarge h3 {
+    font-size: 20px;
+    color: var(--text-primary);
+    margin-bottom: 8px;
+}
+
+.dealDescription {
+    color: var(--text-secondary);
+    font-size: 14px;
+    margin-bottom: 15px;
+    line-height: 1.6;
+}
+
+.dealPrices {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.dealPrices .originalPrice {
+    text-decoration: line-through;
+    color: var(--text-secondary);
+    font-size: 16px;
+}
+
+.dealPrices .salePrice {
+    font-size: 26px;
+    font-weight: 700;
+    color: var(--primary-color);
+}
+
+/* ====== CHECKOUT PAGE ====== */
+.checkoutPageContainer {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 40px 30px 80px;
+}
+
+.checkoutGrid {
+    display: grid;
+    grid-template-columns: 1fr 400px;
+    gap: 40px;
+}
+
+.checkoutForm {
+    background: var(--card-bg);
+    border-radius: var(--card-radius);
+    padding: 40px;
+    box-shadow: 0 10px 30px var(--shadow-color);
+}
+
+.checkoutForm h2 {
+    font-size: 24px;
+    color: var(--text-primary);
+    margin-bottom: 25px;
+    padding-bottom: 15px;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.formRow {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+}
+
+.formGroup {
+    margin-bottom: 20px;
+}
+
+.formGroup label {
+    display: block;
+    font-size: 14px;
+    color: var(--text-secondary);
+    margin-bottom: 8px;
+}
+
+.formGroup input {
+    width: 100%;
+    padding: 14px 18px;
+    border: 2px solid var(--border-color);
+    border-radius: 10px;
+    background: var(--bg-primary);
+    color: var(--text-primary);
+    font-size: 14px;
+    transition: var(--transition);
+}
+
+.formGroup input:focus {
+    border-color: var(--primary-color);
+    outline: none;
+}
+
+/* Payment Methods - FIXED */
+.paymentMethods {
+    display: flex;
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+.paymentMethod {
+    flex: 1;
+    padding: 20px;
+    border: 2px solid var(--border-color);
+    border-radius: 15px;
+    cursor: pointer;
+    transition: var(--transition);
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+}
+
+.paymentMethod:hover {
+    border-color: var(--primary-color);
+}
+
+.paymentMethod.active {
+    border-color: var(--primary-color);
+    background: rgba(238, 98, 107, 0.1);
+}
+
+.paymentMethod input {
+    display: none;
+}
+
+.paymentIcon {
+    font-size: 28px;
+}
+
+.paymentMethod span:last-child {
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--text-primary);
+}
+
+#cardDetails {
+    margin-bottom: 25px;
+}
+
+#cardDetails.hidden {
+    display: none;
+}
+
+.placeOrderBtn {
+    width: 100%;
+    padding: 16px;
+    font-size: 16px;
+}
+
+/* Order Summary */
+.orderSummary {
+    background: var(--card-bg);
+    border-radius: var(--card-radius);
+    padding: 30px;
+    box-shadow: 0 10px 30px var(--shadow-color);
+    height: fit-content;
+    position: sticky;
+    top: 100px;
+}
+
+.orderSummary h2 {
+    font-size: 20px;
+    color: var(--text-primary);
+    margin-bottom: 20px;
+    padding-bottom: 15px;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.orderItems {
+    max-height: 300px;
+    overflow-y: auto;
+    margin-bottom: 20px;
+}
+
+.orderItem {
+    display: flex;
+    gap: 15px;
+    padding: 15px 0;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.orderItem img {
+    width: 60px;
+    height: 60px;
+    object-fit: cover;
+    border-radius: 10px;
+}
+
+.orderItemInfo {
+    flex: 1;
+}
+
+.orderItemInfo h4 {
+    font-size: 14px;
+    color: var(--text-primary);
+    margin-bottom: 5px;
+}
+
+.orderItemInfo span {
+    font-size: 12px;
+    color: var(--text-secondary);
+}
+
+.orderItemPrice {
+    font-weight: 600;
+    color: var(--primary-color);
+}
+
+
+/* ====== COUPON SECTION ====== */
+.couponSection {
+    margin-bottom: 18px;
+}
+
+.couponHint {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: linear-gradient(135deg, rgba(238,98,107,0.12), rgba(238,98,107,0.06));
+    border: 1.5px dashed var(--primary-color);
+    border-radius: 12px;
+    padding: 12px 16px;
+    margin-bottom: 12px;
+    flex-wrap: wrap;
+}
+
+.couponHintIcon {
+    font-size: 20px;
+    flex-shrink: 0;
+}
+
+.couponHint span:nth-child(2) {
+    font-size: 13px;
+    color: var(--text-primary);
+    flex: 1;
+    min-width: 150px;
+}
+
+.couponHint strong {
+    color: var(--primary-color);
+    font-weight: 700;
+    letter-spacing: 0.5px;
+}
+
+.couponHintApply {
+    background: var(--primary-color);
+    color: #fff;
+    border: none;
+    border-radius: 8px;
+    padding: 7px 16px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    flex-shrink: 0;
+    transition: var(--transition);
+    font-family: inherit;
+}
+
+.couponHintApply:hover {
+    background: var(--primary-dark, #d94f57);
+    transform: scale(1.03);
+}
+
+.couponInputRow {
+    display: flex;
+    gap: 10px;
+}
+
+.couponInputRow input {
+    flex: 1;
+    padding: 13px 16px;
+    border: 2px solid var(--border-color);
+    border-radius: 10px;
+    background: var(--bg-primary);
+    color: var(--text-primary);
+    font-size: 14px;
+    font-family: inherit;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    transition: border-color 0.3s ease;
+    outline: none;
+}
+
+.couponInputRow input::placeholder {
+    text-transform: none;
+    letter-spacing: 0;
+    font-weight: 400;
+    color: var(--text-secondary);
+}
+
+.couponInputRow input:focus {
+    border-color: var(--primary-color);
+}
+
+.couponInputRow input:disabled {
+    opacity: 0.7;
+    cursor: not-allowed;
+    border-color: var(--success-color);
+    background: rgba(76, 175, 80, 0.06);
+}
+
+.couponApplyBtn {
+    padding: 13px 22px;
+    font-size: 14px;
+    font-weight: 600;
+    border-radius: 10px;
+    flex-shrink: 0;
+}
+
+.couponRemoveBtn {
+    background: transparent !important;
+    color: var(--text-secondary) !important;
+    border: 2px solid var(--border-color) !important;
+    box-shadow: none !important;
+}
+
+.couponRemoveBtn:hover {
+    border-color: var(--primary-color) !important;
+    color: var(--primary-color) !important;
+    background: transparent !important;
+}
+
+.couponMsg {
+    font-size: 13px;
+    margin-top: 8px;
+    min-height: 18px;
+    font-weight: 500;
+}
+
+.couponMsg.couponSuccess {
+    color: var(--success-color);
+}
+
+.couponMsg.couponError {
+    color: var(--primary-color);
+}
+
+.couponDiscountRow {
+    color: var(--success-color) !important;
+}
+
+.orderSavings {
+    font-size: 15px;
+    color: var(--success-color) !important;
+    font-weight: 600;
+}
+
+.orderTotals {
+    padding-top: 15px;
+    border-top: 1px solid var(--border-color);
+}
+
+.totalRow {
+    display: flex;
+    justify-content: space-between;
+    padding: 10px 0;
+    color: var(--text-secondary);
+}
+
+.totalRow.final {
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--text-primary);
+    padding-top: 15px;
+    border-top: 1px solid var(--border-color);
+    margin-top: 10px;
+}
+
+.totalRow.final span:last-child {
+    color: var(--primary-color);
+}
+
+.secureCheckout {
+    text-align: center;
+    padding: 20px;
+    background: var(--bg-primary);
+    border-radius: 15px;
+    margin-top: 20px;
+}
+
+.secureCheckout span {
+    font-size: 18px;
+    display: block;
+    margin-bottom: 8px;
+}
+
+.secureCheckout p {
+    font-size: 12px;
+    color: var(--text-secondary);
+}
+
+.orderSuccess {
+    text-align: center;
+    padding: 80px 40px;
+    background: var(--card-bg);
+    border-radius: var(--card-radius);
+}
+
+.successIcon {
+    font-size: 80px;
+    display: block;
+    margin-bottom: 20px;
+}
+
+.orderSuccess h2 {
+    font-size: 28px;
+    color: var(--text-primary);
+    margin-bottom: 10px;
+}
+
+.orderSuccess p {
+    color: var(--text-secondary);
+    margin-bottom: 20px;
+}
+
+.orderNumber {
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--primary-color);
+    margin-bottom: 30px;
+}
+
+/* ====== CART PAGE ====== */
+.cartPageContainer {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 40px 30px 80px;
+}
+
+.cartPageGrid {
+    display: grid;
+    grid-template-columns: 1fr 400px;
+    gap: 40px;
+}
+
+.cartItemsList {
+    background: var(--card-bg);
+    border-radius: var(--card-radius);
+    padding: 30px;
+    box-shadow: 0 10px 30px var(--shadow-color);
+}
+
+.cartItemsList h2 {
+    font-size: 24px;
+    color: var(--text-primary);
+    margin-bottom: 25px;
+    padding-bottom: 15px;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.cartItemRow {
+    display: flex;
+    gap: 20px;
+    padding: 20px 0;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.cartItemRow img {
+    width: 100px;
+    height: 100px;
+    object-fit: cover;
+    border-radius: 15px;
+}
+
+.cartItemDetails {
+    flex: 1;
+}
+
+.cartItemDetails h3 {
+    font-size: 18px;
+    color: var(--text-primary);
+    margin-bottom: 5px;
+}
+
+.cartItemDetails .category {
+    font-size: 12px;
+    color: var(--text-secondary);
+    margin-bottom: 15px;
+}
+
+.cartItemActions {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.cartItemPrice {
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--primary-color);
+}
+
+.removeCartBtn {
+    background: none;
+    border: none;
+    color: var(--text-secondary);
+    cursor: pointer;
+    font-size: 14px;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    transition: var(--transition);
+}
+
+.removeCartBtn:hover {
+    color: var(--primary-color);
+}
+
+.emptyCartPage {
+    text-align: center;
+    padding: 80px 40px;
+    background: var(--card-bg);
+    border-radius: var(--card-radius);
+}
+
+.emptyCartPage svg {
+    width: 100px;
+    height: 100px;
+    color: var(--text-secondary);
+    opacity: 0.5;
+    margin-bottom: 20px;
+}
+
+.emptyCartPage h2 {
+    font-size: 24px;
+    color: var(--text-primary);
+    margin-bottom: 10px;
+}
+
+.emptyCartPage p {
+    color: var(--text-secondary);
+    margin-bottom: 25px;
+}
+
+/* ====== WISHLIST PAGE ====== */
+.wishlistPageContainer {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 40px 30px 80px;
+}
+
+.wishlistGrid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 25px;
+}
+
+/* ====== GAME DETAIL PAGE ====== */
+.gameDetailContainer {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 40px 30px 80px;
+}
+
+.gameDetailGrid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 50px;
+}
+
+.gameDetailImage {
+    border-radius: var(--card-radius);
+    overflow: hidden;
+    box-shadow: 0 20px 50px var(--shadow-strong);
+}
+
+.gameDetailImage img {
+    width: 100%;
+    height: 400px;
+    object-fit: cover;
+}
+
+.gameDetailInfo h1 {
+    font-size: 42px;
+    font-weight: 800;
+    color: var(--text-primary);
+    margin-bottom: 15px;
+}
+
+.gameMeta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.gameMeta span {
+    padding: 8px 16px;
+    background: var(--bg-primary);
+    border-radius: 20px;
+    font-size: 13px;
+    color: var(--text-secondary);
+}
+
+.gameDetailRating {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 25px;
+}
+
+.gameDetailRating .stars {
+    color: #FFD700;
+    font-size: 20px;
+}
+
+.gameDetailRating span {
+    font-size: 18px;
+    font-weight: 600;
+    color: var(--text-primary);
+}
+
+.gameDescription {
+    color: var(--text-secondary);
+    font-size: 15px;
+    line-height: 1.8;
+    margin-bottom: 30px;
+}
+
+.gameDetailPrice {
+    font-size: 36px;
+    font-weight: 800;
+    color: var(--primary-color);
+    margin-bottom: 25px;
+}
+
+.gameDetailActions {
+    display: flex;
+    gap: 15px;
+}
+
+.gameDetailActions .btn {
+    padding: 16px 35px;
+    font-size: 15px;
+}
+
+/* ====== CONTACT PAGE ====== */
+.contactContainer {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 40px 30px 80px;
+}
+
+.contactGrid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 50px;
+}
+
+.contactInfo {
+    background: var(--card-bg);
+    border-radius: var(--card-radius);
+    padding: 40px;
+    box-shadow: 0 10px 30px var(--shadow-color);
+}
+
+.contactInfo h2 {
+    font-size: 28px;
+    color: var(--text-primary);
+    margin-bottom: 15px;
+}
+
+.contactInfo > p {
+    color: var(--text-secondary);
+    margin-bottom: 30px;
+    line-height: 1.8;
+}
+
+.contactMethods {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.contactMethod {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.contactMethodIcon {
+    width: 50px;
+    height: 50px;
+    background: var(--gradient-primary);
+    border-radius: 15px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 24px;
+}
+
+.contactMethodText h4 {
+    font-size: 16px;
+    color: var(--text-primary);
+    margin-bottom: 3px;
+}
+
+.contactMethodText p {
+    font-size: 14px;
+    color: var(--text-secondary);
+}
+
+.contactForm {
+    background: var(--card-bg);
+    border-radius: var(--card-radius);
+    padding: 40px;
+    box-shadow: 0 10px 30px var(--shadow-color);
+}
+
+.contactForm h2 {
+    font-size: 28px;
+    color: var(--text-primary);
+    margin-bottom: 25px;
+}
+
+.contactForm textarea {
+    width: 100%;
+    padding: 14px 18px;
+    border: 2px solid var(--border-color);
+    border-radius: 15px;
+    background: var(--bg-primary);
+    color: var(--text-primary);
+    font-size: 14px;
+    font-family: inherit;
+    resize: vertical;
+    min-height: 150px;
+    transition: var(--transition);
+}
+
+.contactForm textarea:focus {
+    border-color: var(--primary-color);
+    outline: none;
+}
+
+/* ====== ABOUT PAGE ====== */
+.aboutContainer {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 40px 30px 80px;
+}
+
+.aboutContent {
+    background: var(--card-bg);
+    border-radius: var(--card-radius);
+    padding: 50px;
+    box-shadow: 0 10px 30px var(--shadow-color);
+}
+
+.aboutContent h2 {
+    font-size: 28px;
+    color: var(--text-primary);
+    margin-bottom: 20px;
+}
+
+.aboutContent p {
+    color: var(--text-secondary);
+    font-size: 15px;
+    line-height: 1.8;
+    margin-bottom: 20px;
+}
+
+.aboutStats {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 30px;
+    margin-top: 40px;
+    padding-top: 40px;
+    border-top: 1px solid var(--border-color);
+}
+
+.statItem {
+    text-align: center;
+}
+
+.statNumber {
+    font-size: 42px;
+    font-weight: 800;
+    background: var(--gradient-primary);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.statLabel {
+    font-size: 14px;
+    color: var(--text-secondary);
+    margin-top: 5px;
+}
+
+/* ====== CATEGORIES PAGE ====== */
+.categoriesPageContainer {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 40px 30px 80px;
+}
+
+.categoriesPageGrid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 30px;
+}
+
+.categoryCard {
+    background: var(--card-bg);
+    border-radius: var(--card-radius);
+    overflow: hidden;
+    box-shadow: 0 10px 30px var(--shadow-color);
+    transition: var(--transition);
+    position: relative;
+}
+
+.categoryCard:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 20px 40px var(--shadow-strong);
+}
+
+.categoryCard img {
+    width: 100%;
+    height: 250px;
+    object-fit: cover;
+}
+
+.categoryCardInfo {
+    padding: 25px;
+}
+
+.categoryCardInfo h3 {
+    font-size: 22px;
+    color: var(--text-primary);
+    margin-bottom: 8px;
+}
+
+.categoryCardInfo p {
+    color: var(--text-secondary);
+    font-size: 14px;
+    margin-bottom: 15px;
+    line-height: 1.6;
+}
+
+.categoryCount {
+    display: inline-block;
+    background: var(--gradient-primary);
+    color: var(--text-light);
+    padding: 6px 15px;
+    border-radius: 20px;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+/* ====== BLOG PAGE ====== */
+.blogPageContainer {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 40px 30px 80px;
+}
+
+.blogPageGrid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 30px;
+}
+
+/* ====== RESPONSIVE ====== */
+@media (max-width: 1200px) {
+    .gamesGrid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+    
+    .dealsGrid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    
+    .wishlistGrid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+    
+    .categoriesPageGrid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+
+@media (max-width: 992px) {
+    .checkoutGrid,
+    .cartPageGrid,
+    .contactGrid,
+    .gameDetailGrid {
+        grid-template-columns: 1fr;
+    }
+    
+    .gamesGrid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    
+    .dealsGrid {
+        grid-template-columns: 1fr;
+    }
+    
+    .wishlistGrid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    
+    .categoriesPageGrid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    
+    .blogPageGrid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    
+    .aboutStats {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    
+    .orderSummary {
+        position: static;
+    }
+}
+
+@media (max-width: 768px) {
+    .pageHeader h1 {
+        font-size: 32px;
+    }
+    
+    .gamesGrid,
+    .wishlistGrid,
+    .categoriesPageGrid,
+    .blogPageGrid {
+        grid-template-columns: 1fr;
+    }
+    
+    .formRow {
+        grid-template-columns: 1fr;
+    }
+    
+    .paymentMethods {
+        flex-direction: column;
+    }
+    
+    .aboutStats {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 576px) {
+    .gameDetailActions {
+        flex-direction: column;
+    }
+    
+    .gameDetailActions .btn {
+        width: 100%;
+    }
+}

@@ -1,0 +1,542 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="GX Store - Checkout">
+    <title>Checkout - GX Store</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../style.css">
+    <link rel="stylesheet" href="../css/pages.css">
+</head>
+<body>
+    <!-- ========== HEADER ========== -->
+    <header class="headerContainer" id="header">
+        <div class="header">
+            <a href="../index.html" class="logo">
+                <span class="logoText">GX Store</span>
+                <span class="logoAccent"></span>
+            </a>
+
+            <button class="menuToggle" id="menuToggle" aria-label="Toggle navigation">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+
+            <nav class="headerLinks" id="headerLinks">
+                <a href="../index.html">Home</a>
+                <a href="shop.html">Shop</a>
+                <a href="deals.html">Deals</a>
+                <a href="categories.html">Categories</a>
+                <a href="blog.html">Blog</a>
+                <a href="about.html">About</a>
+            </nav>
+
+            <div class="headerActions">
+                <button class="themeToggle" id="themeToggle" aria-label="Toggle theme">
+                    <svg class="sunIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="12" cy="12" r="5"></circle>
+                        <path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"></path>
+                    </svg>
+                    <svg class="moonIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+                    </svg>
+                </button>
+
+                <button class="headerBtn wishlistBtn" id="wishlistBtn">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+                    </svg>
+                    <span class="badge" id="wishlistCount">0</span>
+                </button>
+
+                <button class="headerBtn cartBtn" id="cartBtnHeader" style="background: var(--primary-color);">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="9" cy="21" r="1"></circle>
+                        <circle cx="20" cy="21" r="1"></circle>
+                        <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+                    </svg>
+                    <span class="badge" id="cartCount">0</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- ========== PAGE HEADER ========== -->
+    <section class="pageHeader">
+        <div class="pageHeaderContent">
+            <h1>💳 Checkout</h1>
+            <p>Complete your purchase</p>
+        </div>
+    </section>
+
+    <!-- ========== CHECKOUT CONTENT ========== -->
+    <main class="checkoutPageContainer">
+        <div class="checkoutGrid">
+            <div class="checkoutForm">
+                <h2>Order Information</h2>
+                <form id="checkoutFormSubmit">
+                    <div class="formRow">
+                        <div class="formGroup">
+                            <label for="firstName">First Name</label>
+                            <input type="text" id="firstName" placeholder="John" required>
+                        </div>
+                        <div class="formGroup">
+                            <label for="lastName">Last Name</label>
+                            <input type="text" id="lastName" placeholder="Doe" required>
+                        </div>
+                    </div>
+                    <div class="formGroup">
+                        <label for="email">Email Address</label>
+                        <input type="email" id="email" placeholder="john@example.com" required>
+                    </div>
+                    <div class="formGroup">
+                        <label for="phone">Phone Number</label>
+                        <input type="tel" id="phone" placeholder="+1 234 567 890" required>
+                    </div>
+                    
+                    <h2>Payment Method</h2>
+                    <div class="paymentMethods">
+                        <label class="paymentMethod active" data-method="card">
+                            <input type="radio" name="payment" value="card" checked>
+                            <span class="paymentIcon">💳</span>
+                            <span>Credit Card</span>
+                        </label>
+                        <label class="paymentMethod" data-method="paypal">
+                            <input type="radio" name="payment" value="paypal">
+                            <span class="paymentIcon">🅿️</span>
+                            <span>PayPal</span>
+                        </label>
+                        <label class="paymentMethod" data-method="crypto">
+                            <input type="radio" name="payment" value="crypto">
+                            <span class="paymentIcon">₿</span>
+                            <span>Crypto</span>
+                        </label>
+                    </div>
+                    
+                    <!-- Card Details - FIXED: Hidden when other payment selected -->
+                    <div id="cardDetails">
+                        <div class="formGroup">
+                            <label for="cardNumber">Card Number</label>
+                            <input type="text" id="cardNumber" placeholder="1234 5678 9012 3456" maxlength="19">
+                        </div>
+                        <div class="formRow">
+                            <div class="formGroup">
+                                <label for="expiry">Expiry Date</label>
+                                <input type="text" id="expiry" placeholder="MM/YY" maxlength="5">
+                            </div>
+                            <div class="formGroup">
+                                <label for="cvv">CVV</label>
+                                <input type="text" id="cvv" placeholder="123" maxlength="3">
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- PayPal Info - Hidden by default -->
+                    <div id="paypalDetails" style="display: none;">
+                        <div class="formGroup">
+                            <label for="paypalEmail">PayPal Email</label>
+                            <input type="email" id="paypalEmail" placeholder="your@paypal.com">
+                        </div>
+                    </div>
+                    
+                    <!-- Crypto Info - Hidden by default -->
+                    <div id="cryptoDetails" style="display: none;">
+                        <div class="formGroup">
+                            <label>Select Cryptocurrency</label>
+                            <select id="cryptoType" style="width: 100%; padding: 14px 18px; border: 2px solid var(--border-color); border-radius: 10px; background: var(--bg-primary); color: var(--text-primary); font-size: 14px;">
+                                <option value="btc">Bitcoin (BTC)</option>
+                                <option value="eth">Ethereum (ETH)</option>
+                                <option value="usdt">Tether (USDT)</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <button type="submit" class="btn placeOrderBtn">Place Order</button>
+                </form>
+            </div>
+            
+            <div class="orderSummary">
+                <h2>Order Summary</h2>
+                <div class="orderItems" id="orderItems">
+                    <!-- Items will be populated by JavaScript -->
+                </div>
+                <!-- ===== COUPON SECTION ===== -->
+                <div class="couponSection" id="couponSection">
+                    <div class="couponHint" id="couponHint" style="display:none;">
+                        <span class="couponHintIcon">&#127873;</span>
+                        <span>You have a promo code! Use <strong>WELCOME20</strong> for 20% off.</span>
+                        <button class="couponHintApply" id="couponHintApply">Apply</button>
+                    </div>
+                    <div class="couponInputRow">
+                        <input type="text" id="couponInput" placeholder="Enter coupon code..." autocomplete="off">
+                        <button class="btn couponApplyBtn" id="couponApplyBtn">Apply</button>
+                    </div>
+                    <p class="couponMsg" id="couponMsg"></p>
+                </div>
+
+                <div class="orderTotals">
+                    <div class="totalRow">
+                        <span>Subtotal</span>
+                        <span id="orderSubtotal">$0.00</span>
+                    </div>
+                    <div class="totalRow couponDiscountRow" id="couponDiscountRow" style="display:none;">
+                        <span id="couponDiscountLabel">Discount (WELCOME20)</span>
+                        <span id="couponDiscountAmount" style="color:var(--success-color);font-weight:600;">-$0.00</span>
+                    </div>
+                    <div class="totalRow">
+                        <span>Tax (8%)</span>
+                        <span id="orderTax">$0.00</span>
+                    </div>
+                    <div class="totalRow final">
+                        <span>Total</span>
+                        <span id="orderTotal">$0.00</span>
+                    </div>
+                </div>
+                <div class="secureCheckout">
+                    <span>🔒 Secure Checkout</span>
+                    <p>Your payment information is encrypted and secure.</p>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- ========== CART SIDEBAR ========== -->
+    <div class="cartSidebar" id="cartSidebar">
+        <div class="cartHeader">
+            <h3>Your Cart</h3>
+            <button class="closeCart" id="closeCart">&times;</button>
+        </div>
+        <div class="cartItems" id="cartItems">
+            <div class="emptyCart">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                    <circle cx="9" cy="21" r="1"></circle>
+                    <circle cx="20" cy="21" r="1"></circle>
+                    <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+                </svg>
+                <p>Your cart is empty</p>
+            </div>
+        </div>
+        <div class="cartFooter">
+            <div class="cartTotal">
+                <span>Total:</span>
+                <span id="cartTotalSidebar">$0.00</span>
+            </div>
+            <button class="btn checkoutBtn" onclick="window.location.href='checkout.html'">Proceed to Checkout</button>
+            <a href="cart.html" class="btn viewCartBtn">View Full Cart</a>
+        </div>
+    </div>
+
+    <!-- ========== WISHLIST SIDEBAR ========== -->
+    <div class="wishlistSidebar" id="wishlistSidebar">
+        <div class="wishlistHeader">
+            <h3>Your Wishlist</h3>
+            <button class="closeWishlist" id="closeWishlist">&times;</button>
+        </div>
+        <div class="wishlistItems" id="wishlistItems">
+            <div class="emptyWishlist">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                    <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+                </svg>
+                <p>Your wishlist is empty</p>
+            </div>
+        </div>
+        <div class="wishlistFooter">
+            <a href="wishlist.html" class="btn viewWishlistBtn">View Full Wishlist</a>
+        </div>
+    </div>
+
+    <!-- ========== FOOTER ========== -->
+    <footer class="footerContainer">
+        <div class="footer">
+            <div class="footerBottom">
+                <p>copyright &copy; <span id="footerYear">2026</span> GX Store. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ========== TOAST NOTIFICATIONS ========== -->
+    <div class="toastContainer" id="toastContainer"></div>
+
+    <script src="../js/data.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const cart = getCart();
+            
+            if (cart.length === 0) {
+                window.location.href = 'cart.html';
+                return;
+            }
+            
+            // ====== COUPON LOGIC ======
+            const VALID_COUPONS = {
+                'WELCOME20': { discount: 0.20, label: '20% Off Welcome Discount' },
+                'SAVE10':    { discount: 0.10, label: '10% Off' },
+                'GX15':      { discount: 0.15, label: '15% GX Member Discount' }
+            };
+            let appliedCoupon = null;
+
+            // Show hint if user has seen popup (i.e. they know about WELCOME20)
+            const couponHint = document.getElementById('couponHint');
+            const couponHintApply = document.getElementById('couponHintApply');
+            // Always show the hint on checkout - user was shown this code on site entry
+            if (couponHint) {
+                couponHint.style.display = 'flex';
+            }
+
+            function calcTotals() {
+                const subtotal = cart.reduce(function(sum, item) { return sum + (item.price * item.quantity); }, 0);
+                let discountAmt = 0;
+                if (appliedCoupon) {
+                    discountAmt = subtotal * appliedCoupon.discount;
+                }
+                const discountedSubtotal = subtotal - discountAmt;
+                const tax = discountedSubtotal * 0.08;
+                const total = discountedSubtotal + tax;
+
+                document.getElementById('orderSubtotal').textContent = '$' + subtotal.toFixed(2);
+                document.getElementById('orderTax').textContent = '$' + tax.toFixed(2);
+                document.getElementById('orderTotal').textContent = '$' + total.toFixed(2);
+
+                const discountRow = document.getElementById('couponDiscountRow');
+                const discountAmtEl = document.getElementById('couponDiscountAmount');
+                const discountLabelEl = document.getElementById('couponDiscountLabel');
+                if (appliedCoupon && discountAmt > 0) {
+                    discountRow.style.display = 'flex';
+                    discountAmtEl.textContent = '-$' + discountAmt.toFixed(2);
+                    discountLabelEl.textContent = 'Discount (' + appliedCoupon.code + ')';
+                } else {
+                    discountRow.style.display = 'none';
+                }
+            }
+
+            function applyCoupon(code) {
+                const couponMsg = document.getElementById('couponMsg');
+                const upperCode = code.trim().toUpperCase();
+                if (!upperCode) {
+                    couponMsg.textContent = 'Please enter a coupon code.';
+                    couponMsg.className = 'couponMsg couponError';
+                    return;
+                }
+                if (appliedCoupon && appliedCoupon.code === upperCode) {
+                    couponMsg.textContent = 'This coupon is already applied!';
+                    couponMsg.className = 'couponMsg couponError';
+                    return;
+                }
+                if (VALID_COUPONS[upperCode]) {
+                    appliedCoupon = { code: upperCode, discount: VALID_COUPONS[upperCode].discount, label: VALID_COUPONS[upperCode].label };
+                    couponMsg.textContent = '✓ ' + appliedCoupon.label + ' applied!';
+                    couponMsg.className = 'couponMsg couponSuccess';
+                    document.getElementById('couponInput').value = upperCode;
+                    document.getElementById('couponInput').disabled = true;
+                    document.getElementById('couponApplyBtn').textContent = 'Remove';
+                    document.getElementById('couponApplyBtn').classList.add('couponRemoveBtn');
+                    if (couponHint) couponHint.style.display = 'none';
+                    calcTotals();
+                } else {
+                    appliedCoupon = null;
+                    couponMsg.textContent = '✗ Invalid coupon code. Try WELCOME20 for 20% off!';
+                    couponMsg.className = 'couponMsg couponError';
+                    calcTotals();
+                }
+            }
+
+            function removeCoupon() {
+                appliedCoupon = null;
+                document.getElementById('couponInput').value = '';
+                document.getElementById('couponInput').disabled = false;
+                document.getElementById('couponApplyBtn').textContent = 'Apply';
+                document.getElementById('couponApplyBtn').classList.remove('couponRemoveBtn');
+                document.getElementById('couponMsg').textContent = 'Coupon removed.';
+                document.getElementById('couponMsg').className = 'couponMsg';
+                if (couponHint) couponHint.style.display = 'flex';
+                calcTotals();
+            }
+
+            // Coupon apply button
+            document.getElementById('couponApplyBtn').addEventListener('click', function() {
+                if (this.classList.contains('couponRemoveBtn')) {
+                    removeCoupon();
+                } else {
+                    applyCoupon(document.getElementById('couponInput').value);
+                }
+            });
+
+            // Enter key on coupon input
+            document.getElementById('couponInput').addEventListener('keypress', function(e) {
+                if (e.key === 'Enter') {
+                    e.preventDefault();
+                    if (!document.getElementById('couponApplyBtn').classList.contains('couponRemoveBtn')) {
+                        applyCoupon(this.value);
+                    }
+                }
+            });
+
+            // Hint quick-apply button
+            if (couponHintApply) {
+                couponHintApply.addEventListener('click', function() {
+                    document.getElementById('couponInput').value = 'WELCOME20';
+                    applyCoupon('WELCOME20');
+                });
+            }
+
+            // Render order items
+            const orderItems = document.getElementById('orderItems');
+            orderItems.innerHTML = cart.map(function(item) {
+                let imgHtml;
+                if (item.isGiftCard) {
+                    imgHtml = '<div class="orderItemGiftIcon">🎁</div>';
+                } else if (item.id && String(item.id).startsWith('plan-')) {
+                    imgHtml = '<div class="orderItemGiftIcon">💎</div>';
+                } else {
+                    imgHtml = '<img src="' + item.image + '" alt="' + item.name + '" onerror="handleImageError(this)">';
+                }
+                return '<div class="orderItem">' +
+                    imgHtml +
+                    '<div class="orderItemInfo">' +
+                        '<h4>' + item.name + '</h4>' +
+                        '<span>Qty: ' + item.quantity + '</span>' +
+                    '</div>' +
+                    '<span class="orderItemPrice">$' + (item.price * item.quantity).toFixed(2) + '</span>' +
+                '</div>';
+            }).join('');
+
+            // Initial totals
+            calcTotals();
+            
+            // Payment method selection - FIXED
+            const paymentMethods = document.querySelectorAll('.paymentMethod');
+            const cardDetails = document.getElementById('cardDetails');
+            const paypalDetails = document.getElementById('paypalDetails');
+            const cryptoDetails = document.getElementById('cryptoDetails');
+            
+            paymentMethods.forEach(function(method) {
+                method.addEventListener('click', function() {
+                    // Remove active from all
+                    paymentMethods.forEach(function(m) { m.classList.remove('active'); });
+                    // Add active to clicked
+                    this.classList.add('active');
+                    
+                    // Check the radio button
+                    const radio = this.querySelector('input[type="radio"]');
+                    radio.checked = true;
+                    
+                    // Hide all payment details
+                    cardDetails.style.display = 'none';
+                    paypalDetails.style.display = 'none';
+                    cryptoDetails.style.display = 'none';
+                    
+                    // Show the correct payment details
+                    const selectedMethod = radio.value;
+                    if (selectedMethod === 'card') {
+                        cardDetails.style.display = 'block';
+                    } else if (selectedMethod === 'paypal') {
+                        paypalDetails.style.display = 'block';
+                    } else if (selectedMethod === 'crypto') {
+                        cryptoDetails.style.display = 'block';
+                    }
+                });
+            });
+            
+            // Submit order
+            document.getElementById('checkoutFormSubmit').addEventListener('submit', function(e) {
+                e.preventDefault();
+                
+                const finalTotal = document.getElementById('orderTotal').textContent;
+                
+                // Clear cart
+                localStorage.removeItem('gxstore_cart');
+                updateCartCount();
+                
+                // Show success
+                document.querySelector('.checkoutPageContainer').innerHTML = 
+                    '<div class="orderSuccess">' +
+                        '<span class="successIcon">&#9989;</span>' +
+                        '<h2>Order Placed Successfully!</h2>' +
+                        '<p>Thank you for your purchase. You will receive a confirmation email shortly.</p>' +
+                        '<p class="orderNumber">Order #GX' + Date.now().toString().slice(-8) + '</p>' +
+                        (appliedCoupon ? '<p class="orderSavings">&#127881; You saved ' + (cart.reduce(function(s,i){return s+(i.price*i.quantity);},0) * appliedCoupon.discount).toFixed(2) + '$ with code ' + appliedCoupon.code + '!</p>' : '') +
+                        '<p style="font-size:20px;font-weight:700;color:var(--primary-color);">Total Paid: ' + finalTotal + '</p>' +
+                        '<a href="shop.html" class="btn" style="margin-top:20px;">Continue Shopping</a>' +
+                    '</div>';
+            });
+            
+            // Theme toggle
+            document.getElementById('themeToggle').addEventListener('click', toggleTheme);
+            
+            // Mobile menu
+            document.getElementById('menuToggle').addEventListener('click', function() {
+                this.classList.toggle('active');
+                document.getElementById('headerLinks').classList.toggle('active');
+            });
+            
+            // Cart & Wishlist Sidebars
+            const cartSidebar = document.getElementById('cartSidebar');
+            const closeCart = document.getElementById('closeCart');
+            const cartItems = document.getElementById('cartItems');
+            const cartTotalSidebar = document.getElementById('cartTotalSidebar');
+            const wishlistSidebar = document.getElementById('wishlistSidebar');
+            const wishlistBtn = document.getElementById('wishlistBtn');
+            const closeWishlist = document.getElementById('closeWishlist');
+            const wishlistItems = document.getElementById('wishlistItems');
+            
+            updateCartCount();
+            updateWishlistCount();
+            
+            // Update Cart UI
+            function updateCartUI() {
+                const currentCart = getCart();
+                if (currentCart.length === 0) {
+                    cartItems.innerHTML = '<div class="emptyCart"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="9" cy="21" r="1"></circle><circle cx="20" cy="21" r="1"></circle><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path></svg><p>Your cart is empty</p></div>';
+                } else {
+                    cartItems.innerHTML = currentCart.map(function(item) {
+                        const imgHtml = item.isGiftCard ? '<div class="cartItemGiftIcon">🎁</div>' : '<img src="' + item.image + '" alt="' + item.name + '" onerror="handleImageError(this)">';
+                        return '<div class="cartItem">' + imgHtml + '<div class="cartItemInfo"><h4>' + item.name + '</h4><span class="price">$' + item.price.toFixed(2) + '</span></div></div>';
+                    }).join('');
+                }
+                cartTotalSidebar.textContent = '$' + getCartTotal().toFixed(2);
+            }
+            
+            // Update Wishlist UI
+            function updateWishlistUI() {
+                const currentWishlist = getWishlist();
+                if (currentWishlist.length === 0) {
+                    wishlistItems.innerHTML = '<div class="emptyWishlist"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg><p>Your wishlist is empty</p></div>';
+                } else {
+                    wishlistItems.innerHTML = currentWishlist.map(function(item) {
+                        return '<div class="wishlistItem"><img src="' + item.image + '" alt="' + item.name + '" onerror="handleImageError(this)"><div class="wishlistItemInfo"><h4>' + item.name + '</h4><span class="price">' + formatPrice(item.price) + '</span></div></div>';
+                    }).join('');
+                }
+            }
+            
+            updateCartUI();
+            updateWishlistUI();
+            
+            // Close cart
+            closeCart.addEventListener('click', function() {
+                cartSidebar.classList.remove('active');
+            });
+            
+            // Wishlist sidebar
+            wishlistBtn.addEventListener('click', function() {
+                wishlistSidebar.classList.toggle('active');
+            });
+            
+            closeWishlist.addEventListener('click', function() {
+                wishlistSidebar.classList.remove('active');
+            });
+            
+            document.getElementById('footerYear').textContent = new Date().getFullYear();
+            
+            // Cart button opens sidebar
+            const cartBtnHeader = document.getElementById('cartBtnHeader');
+            if (cartBtnHeader) {
+                cartBtnHeader.addEventListener('click', function() {
+                    cartSidebar.classList.toggle('active');
+                });
+            }
+        });
+    </script>
+</body>
+</html>

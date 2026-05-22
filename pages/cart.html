@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="GX Store - Your Shopping Cart">
+    <title>Shopping Cart - GX Store</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../style.css">
+    <link rel="stylesheet" href="../css/pages.css">
+</head>
+<body>
+    <!-- ========== HEADER ========== -->
+    <header class="headerContainer" id="header">
+        <div class="header">
+            <a href="../index.html" class="logo">
+                <span class="logoText">GX Store</span>
+                <span class="logoAccent"></span>
+            </a>
+            <button class="menuToggle" id="menuToggle" aria-label="Toggle navigation">
+                <span></span><span></span><span></span>
+            </button>
+            <nav class="headerLinks" id="headerLinks">
+                <a href="../index.html">Home</a>
+                <a href="shop.html">Shop</a>
+                <a href="deals.html">Deals</a>
+                <a href="categories.html">Categories</a>
+                <a href="blog.html">Blog</a>
+                <a href="about.html">About</a>
+            </nav>
+            <div class="headerActions">
+                <button class="themeToggle" id="themeToggle" aria-label="Toggle theme">
+                    <svg class="sunIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"></circle><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"></path></svg>
+                    <svg class="moonIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
+                </button>
+                <button class="headerBtn wishlistBtn" id="wishlistBtn">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>
+                    <span class="badge" id="wishlistCount">0</span>
+                </button>
+                <button class="headerBtn cartBtn" style="background: var(--primary-color);">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="21" r="1"></circle><circle cx="20" cy="21" r="1"></circle><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path></svg>
+                    <span class="badge" id="cartCount">0</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- ========== PAGE HEADER ========== -->
+    <section class="pageHeader">
+        <div class="pageHeaderContent">
+            <h1>🛒 Shopping Cart</h1>
+            <p>Review your items before checkout</p>
+        </div>
+    </section>
+
+    <!-- ========== CART CONTENT ========== -->
+    <main class="cartPageContainer">
+        <div id="cartContent">
+            <div class="cartPageGrid">
+                <div class="cartItemsList">
+                    <h2>Your Items</h2>
+                    <div id="cartItemsList">
+                        <!-- Items populated by JavaScript -->
+                    </div>
+                </div>
+                <div class="orderSummary">
+                    <h2>Order Summary</h2>
+                    <div class="orderTotals">
+                        <div class="totalRow"><span>Subtotal</span><span id="cartSubtotal">$0.00</span></div>
+                        <div class="totalRow"><span>Tax (8%)</span><span id="cartTax">$0.00</span></div>
+                        <div class="totalRow final"><span>Total</span><span id="cartTotalPage">$0.00</span></div>
+                    </div>
+                    <button class="btn" onclick="window.location.href='checkout.html'" style="width: 100%; padding: 16px; margin-top: 20px;">Proceed to Checkout</button>
+                    <a href="shop.html" style="display: block; text-align: center; margin-top: 15px; color: var(--primary-color);">Continue Shopping</a>
+                </div>
+            </div>
+        </div>
+        <div id="emptyCartPage" style="display: none;">
+            <div class="emptyCartPage">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="9" cy="21" r="1"></circle><circle cx="20" cy="21" r="1"></circle><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path></svg>
+                <h2>Your cart is empty</h2>
+                <p>Looks like you haven't added any games yet!</p>
+                <a href="shop.html" class="btn">Browse Games</a>
+            </div>
+        </div>
+    </main>
+
+    <!-- ========== WISHLIST SIDEBAR ========== -->
+    <div class="wishlistSidebar" id="wishlistSidebar">
+        <div class="wishlistHeader">
+            <h3>Your Wishlist</h3>
+            <button class="closeWishlist" id="closeWishlist">&times;</button>
+        </div>
+        <div class="wishlistItems" id="wishlistItems">
+            <div class="emptyWishlist">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                    <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+                </svg>
+                <p>Your wishlist is empty</p>
+            </div>
+        </div>
+        <div class="wishlistFooter">
+            <a href="wishlist.html" class="btn viewWishlistBtn">View Full Wishlist</a>
+        </div>
+    </div>
+
+    <!-- ========== FOOTER ========== -->
+    <footer class="footerContainer">
+        <div class="footer">
+            <div class="footerBottom">
+                <p>copyright &copy; <span id="footerYear">2026</span> GX Store. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <div class="toastContainer" id="toastContainer"></div>
+
+    <script src="../js/data.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const cart = getCart();
+            updateCartCount();
+            
+            if (cart.length === 0) {
+                document.getElementById('cartContent').style.display = 'none';
+                document.getElementById('emptyCartPage').style.display = 'block';
+            } else {
+                renderCart();
+            }
+            
+            function renderCart() {
+                const cartItemsList = document.getElementById('cartItemsList');
+                cartItemsList.innerHTML = cart.map(function(item) {
+                    const itemCategory = item.isGiftCard ? '🎁 Gift Card' : (item.category || '');
+                    return '<div class="cartItemRow">' +
+                        (item.isGiftCard ? '<div class="cartItemGiftIcon">🎁</div>' : '<img src="' + item.image + '" alt="' + item.name + '" onerror="handleImageError(this)">') +
+                        '<div class="cartItemDetails">' +
+                            '<h3>' + item.name + '</h3>' +
+                            (itemCategory ? '<span class="category">' + itemCategory + '</span>' : '') +
+                            '<div class="cartItemActions">' +
+                                '<div class="cartItemQty">' +
+                                    '<button onclick="updateQty(\'' + item.id + '\', -1)">-</button>' +
+                                    '<span>' + item.quantity + '</span>' +
+                                    '<button onclick="updateQty(\'' + item.id + '\', 1)">+</button>' +
+                                '</div>' +
+                                '<span class="cartItemPrice">$' + (item.price * item.quantity).toFixed(2) + '</span>' +
+                                '<button class="removeCartBtn" onclick="removeItem(\'' + item.id + '\')">🗑️ Remove</button>' +
+                            '</div>' +
+                        '</div>' +
+                    '</div>';
+                }).join('');
+                
+                const subtotal = cart.reduce(function(sum, item) { return sum + (item.price * item.quantity); }, 0);
+                const tax = subtotal * 0.08;
+                const total = subtotal + tax;
+                
+                document.getElementById('cartSubtotal').textContent = '$' + subtotal.toFixed(2);
+                document.getElementById('cartTax').textContent = '$' + tax.toFixed(2);
+                document.getElementById('cartTotalPage').textContent = '$' + total.toFixed(2);
+            }
+            
+            window.updateQty = function(id, change) {
+                let cartData = getCart();
+                const item = cartData.find(function(i) { return String(i.id) === String(id); });
+                if (item) {
+                    item.quantity += change;
+                    if (item.quantity <= 0) {
+                        cartData = cartData.filter(function(i) { return String(i.id) !== String(id); });
+                    }
+                    saveCart(cartData);
+                    location.reload();
+                }
+            };
+            
+            window.removeItem = function(id) {
+                removeFromCart(id);
+                location.reload();
+            };
+            
+            // Wishlist Sidebar
+            const wishlistSidebar = document.getElementById('wishlistSidebar');
+            const wishlistBtn = document.getElementById('wishlistBtn');
+            const closeWishlist = document.getElementById('closeWishlist');
+            const wishlistItems = document.getElementById('wishlistItems');
+            
+            updateWishlistCount();
+            
+            function updateWishlistUI() {
+                const currentWishlist = getWishlist();
+                if (currentWishlist.length === 0) {
+                    wishlistItems.innerHTML = '<div class="emptyWishlist"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg><p>Your wishlist is empty</p></div>';
+                } else {
+                    wishlistItems.innerHTML = currentWishlist.map(function(item) {
+                        return '<div class="wishlistItem"><img src="' + item.image + '" alt="' + item.name + '" onerror="handleImageError(this)"><div class="wishlistItemInfo"><h4>' + item.name + '</h4><span class="price">' + formatPrice(item.price) + '</span></div></div>';
+                    }).join('');
+                }
+            }
+            
+            updateWishlistUI();
+            
+            wishlistBtn.addEventListener('click', function() {
+                wishlistSidebar.classList.toggle('active');
+            });
+            
+            closeWishlist.addEventListener('click', function() {
+                wishlistSidebar.classList.remove('active');
+            });
+            
+            document.getElementById('themeToggle').addEventListener('click', toggleTheme);
+            document.getElementById('menuToggle').addEventListener('click', function() {
+                this.classList.toggle('active');
+                document.getElementById('headerLinks').classList.toggle('active');
+            });
+            document.getElementById('footerYear').textContent = new Date().getFullYear();
+        });
+    </script>
+</body>
+</html>
